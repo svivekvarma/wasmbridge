@@ -3,7 +3,7 @@ import { MemoryArena, prepareCall, readReturn } from "./marshal.js";
 import { addFunctionExports, functionSignature, readWasm } from "./wasm.js";
 
 export { addFunctionExports, functionSignature, readWasm } from "./wasm.js";
-export { layoutOf } from "./layout.js";
+export { layoutOf, vecElement } from "./layout.js";
 export { checkRequires } from "./marshal.js";
 
 export async function loadBridge(options) {

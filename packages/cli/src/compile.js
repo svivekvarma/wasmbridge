@@ -2,9 +2,11 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { generateBindings } from "../../codegen/src/index.js";
-import { addFunctionExports, functionSignature, readWasm } from "../../runtime/src/wasm.js";
+import { generateBindings } from "@wasmbridge/codegen";
+import { addFunctionExports, functionSignature, readWasm } from "@wasmbridge/runtime/wasm";
 import { inferAbi } from "./abi.js";
+import { compareWithInterpreter } from "./interpret.js";
+import { probeLayouts } from "./layouts.js";
 import { keepAliveMain, parseRattle } from "./parse.js";
 import { parseToml } from "./toml.js";
 
@@ -16,7 +18,7 @@ export function loadConfig(dir) {
   return parseToml(fs.readFileSync(file, "utf8"));
 }
 
-export function buildProject(dir, options = {}) {
+export async function buildProject(dir, options = {}) {
   const config = loadConfig(dir);
   const crate = config.package?.crate;
   const sourcePath = path.resolve(dir, config.package?.source ?? "src/lib.rt");
@@ -30,6 +32,8 @@ export function buildProject(dir, options = {}) {
     return fn;
   });
   const tools = findTools(options);
+  const probed = options.probeLayouts === false ? { types: parsed.types } : await probeLayouts(source, parsed, tools);
+  const types = probed.types;
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "wasmbridge-"));
   const crateSource = prepareSource(source, selected);
   const input = path.join(work, `${crate}.rt`);
@@ -67,7 +71,7 @@ export function buildProject(dir, options = {}) {
       requires: fn.requires,
       ensures: fn.ensures,
       wasm: { index: signature.index, params: signature.params, results: signature.results },
-      abi: inferAbi(fn, signature, parsed.types),
+      abi: inferAbi(fn, signature, types),
     };
   });
   const exported = addFunctionExports(raw, functions.map((fn) => ({ name: fn.name, index: fn.wasm.index })));
@@ -82,7 +86,7 @@ export function buildProject(dir, options = {}) {
       rattle: "3237c1496bb7566637d2bacf51c67d8c984d4e56",
       rattleWasm: "v0.1.0",
     },
-    types: parsed.types,
+    types,
     functions,
     helpers: {
       memory: "memory",
@@ -90,13 +94,21 @@ export function buildProject(dir, options = {}) {
       alloc: "runtime",
       free: "runtime",
     },
+    layouts: {
+      source: options.probeLayouts === false ? "observed" : "compiler",
+      probes: probed.values ?? {},
+    },
   };
   fs.writeFileSync(path.join(outDir, `${crate}.wasm`), exported);
   fs.writeFileSync(path.join(outDir, `${crate}.interface.json`), JSON.stringify(iface, null, 2) + "\n");
   const bindings = generateBindings(iface);
   fs.writeFileSync(path.join(outDir, `${crate}.js`), bindings.js);
   fs.writeFileSync(path.join(outDir, `${crate}.d.ts`), bindings.dts);
-  return { outDir, interface: iface };
+  let comparison = null;
+  if (options.compareInterpret) {
+    comparison = compareWithInterpreter({ source, parsed, selected, tools, samples: options.samples });
+  }
+  return { outDir, interface: iface, comparison };
 }
 
 function prepareSource(source, selected) {
@@ -105,13 +117,21 @@ function prepareSource(source, selected) {
 }
 
 export function findTools(options = {}) {
-  const rattleHome = options.rattleHome ?? process.env.RATTLE_HOME ?? path.join(os.homedir(), ".rattle/rattle-x86_64-linux");
+  const rattleHome = resolveRattleHome(options);
   const wasmHome = options.rattleWasmHome ?? process.env.RATTLE_WASM_HOME ?? path.join(os.homedir(), "rattle-tools/rattle-wasm-v0.1.0-x86_64-linux");
   const rattle = path.join(rattleHome, "bin", "rattle");
   const rattleWasm = path.join(wasmHome, "bin", "rattle-wasm");
   if (!fs.existsSync(rattle)) throw new Error(`Rattle compiler not found at ${rattle}. Set RATTLE_HOME.`);
   if (!fs.existsSync(rattleWasm)) throw new Error(`rattle-wasm not found at ${rattleWasm}. Set RATTLE_WASM_HOME.`);
   return { rattleHome, wasmLib: path.join(wasmHome, "lib"), rattle, rattleWasm };
+}
+
+function resolveRattleHome(options) {
+  if (options.rattleHome) return options.rattleHome;
+  if (process.env.RATTLE_HOME) return process.env.RATTLE_HOME;
+  const nested = path.join(os.homedir(), ".rattle/rattle-x86_64-linux");
+  if (fs.existsSync(path.join(nested, "bin", "rattle"))) return nested;
+  return path.join(os.homedir(), ".rattle");
 }
 
 function run(command, args) {

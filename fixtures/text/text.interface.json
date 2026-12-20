@@ -75,5 +75,9 @@
     "mapPages": "rattle_map",
     "alloc": "runtime",
     "free": "runtime"
+  },
+  "layouts": {
+    "source": "compiler",
+    "probes": {}
   }
 }

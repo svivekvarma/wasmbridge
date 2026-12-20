@@ -7,6 +7,7 @@ export function generateBindings(iface) {
   js.push(`export function bind${iface.moduleName}(bridge) {`);
   js.push("  return {");
   for (const type of Object.values(iface.types)) {
+    if (type.kind !== "struct" && type.kind !== "enum") continue;
     dts.push(...renderType(type));
   }
   for (const fn of iface.functions) {
@@ -45,8 +46,9 @@ function renderType(type) {
 export function tsType(type) {
   if (type === "()") return "void";
   if (type === "bool") return "boolean";
-  if (type === "&str") return "string";
+  if (type === "&str" || type === "String") return "string";
   if (typeof type === "string" && type.startsWith("&[")) return `${tsType(type.slice(2, -1))}[]`;
+  if (typeof type === "string" && type.startsWith("Vec<") && type.endsWith(">")) return `${tsType(type.slice(4, -1).trim())}[]`;
   if (type === "usize" || type === "u64" || type === "i64" || type === "isize") return "bigint";
   if (["i8", "u8", "i16", "u16", "i32", "u32", "f32", "f64"].includes(type)) return "number";
   return type;

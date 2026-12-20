@@ -1,4 +1,7 @@
-import { layoutOf, referent, scalarInfo } from "./layout.js";
+import { isOwnedString, isOwnedVec, layoutOf, referent, scalarInfo, vecElement } from "./layout.js";
+import { checkRequires } from "./requires.js";
+
+export { checkRequires };
 
 export class MemoryArena {
   constructor(memory) {
@@ -39,40 +42,6 @@ export class MemoryArena {
   }
 }
 
-export function checkRequires(requires, args) {
-  for (const clause of requires ?? []) {
-    const text = clause.trim();
-    if (!text) continue;
-    if (!evaluateRequires(text, args)) {
-      const error = new Error(`requires failed: ${text}`);
-      error.code = "REQUIRES";
-      throw error;
-    }
-  }
-}
-
-function evaluateRequires(text, args) {
-  const simple = text.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(==|!=|<=|>=|<|>)\s*(-?\d+)$/);
-  if (simple) {
-    const left = Number(args[simple[1]]);
-    const right = Number(simple[3]);
-    return compare(left, simple[2], right);
-  }
-  const sum = text.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*\+\s*([A-Za-z_][A-Za-z0-9_]*)\s*<\s*(-?\d+)$/);
-  if (sum) return Number(args[sum[1]]) + Number(args[sum[2]]) < Number(sum[3]);
-  return true;
-}
-
-function compare(left, op, right) {
-  if (op === "==") return left === right;
-  if (op === "!=") return left !== right;
-  if (op === "<") return left < right;
-  if (op === "<=") return left <= right;
-  if (op === ">") return left > right;
-  if (op === ">=") return left >= right;
-  return false;
-}
-
 export function prepareCall(fn, values, arena, types, check) {
   if (check !== false) {
     const named = {};
@@ -101,7 +70,12 @@ function pushArgument(wasmArgs, type, value, arena, types, abi) {
   }
   if (abi.pass === "leaves") {
     const layout = layoutOf(type, types);
-    for (const leaf of leafValues(layout, value)) wasmArgs.push(leaf);
+    for (const leaf of leafValues(layout, value, type, types)) wasmArgs.push(leaf);
+    return;
+  }
+  if (abi.pass === "owned") {
+    const written = writeOwned(type, value, arena, types);
+    wasmArgs.push(BigInt(written.pointer), BigInt(written.capacity), BigInt(written.length));
     return;
   }
   if (abi.pass === "slice") {
@@ -120,9 +94,13 @@ function pushArgument(wasmArgs, type, value, arena, types, abi) {
 export function readReturn(fn, raw, arena, types, returnPointer) {
   if (fn.result === "()" || fn.abi.returnVia === "none") return undefined;
   if (fn.abi.returnVia === "pointer") return readValue(fn.result, returnPointer, arena, types);
+  if (fn.abi.returnVia === "owned") {
+    const leaves = Array.isArray(raw) ? raw : [raw];
+    return readOwnedLeaves(fn.result, leaves, arena, types);
+  }
   if (fn.abi.returnVia === "leaves") {
     const layout = layoutOf(fn.result, types);
-    return readLeaves(layout, Array.isArray(raw) ? raw : [raw]);
+    return readLeaves(layout, Array.isArray(raw) ? raw : [raw], fn.result, types);
   }
   return fromWasmScalar(fn.result, raw);
 }
@@ -141,26 +119,37 @@ function fromWasmScalar(type, value) {
   return value;
 }
 
-function leafValues(layout, value) {
+function leafValues(layout, value, type, types) {
   if (layout.kind === "scalar") return [toWasmScalar(layout.name, value)];
+  if (layout.kind === "string" || layout.kind === "vec") {
+    throw new Error(`cannot flatten ${layout.kind} into scalar leaves`);
+  }
   if (layout.kind === "struct") {
     const leaves = [];
-    for (const field of layout.fields) leaves.push(...leafValues(field.layout, value[field.name]));
+    const declared = typeof type === "string" ? types[type] : type;
+    for (const field of declared.fields) {
+      const fieldLayout = layout.fields.find((item) => item.name === field.name);
+      leaves.push(...leafValues(fieldLayout.layout, value[field.name], field.type, types));
+    }
     return leaves;
   }
   throw new Error(`cannot flatten ${layout.kind} into leaves`);
 }
 
-function readLeaves(layout, leaves) {
+function readLeaves(layout, leaves, type, types) {
   let index = 0;
   const take = () => leaves[index++];
-  const read = (item) => {
+  const read = (item, itemType) => {
     if (item.kind === "scalar") return fromWasmScalar(item.name, take());
     const object = {};
-    for (const field of item.fields) object[field.name] = read(field.layout);
+    const declared = typeof itemType === "string" ? types[itemType] : itemType;
+    for (const field of declared.fields) {
+      const fieldLayout = item.fields.find((entry) => entry.name === field.name);
+      object[field.name] = read(fieldLayout.layout, field.type);
+    }
     return object;
   };
-  return read(layout);
+  return read(layout, type);
 }
 
 function writeSlice(type, value, arena, types) {
@@ -182,6 +171,43 @@ function writeSlice(type, value, arena, types) {
   throw new Error(`unsupported slice type ${type}`);
 }
 
+function writeOwned(type, value, arena, types) {
+  if (isOwnedString(type)) {
+    const bytes = new TextEncoder().encode(String(value));
+    const pointer = arena.alloc(bytes.length || 1, 1);
+    arena.bytes().set(bytes, pointer);
+    return { pointer, capacity: bytes.length, length: bytes.length };
+  }
+  const element = vecElement(type);
+  if (!element) throw new Error(`unsupported owned type ${type}`);
+  const layout = layoutOf(element, types);
+  const items = Array.from(value);
+  const pointer = arena.alloc(layout.size * items.length || 1, layout.align);
+  items.forEach((item, index) => writeAt(element, item, pointer + index * layout.size, arena, types));
+  return { pointer, capacity: items.length, length: items.length };
+}
+
+function readOwnedLeaves(type, leaves, arena, types) {
+  const pointer = Number(leaves[0]);
+  const length = Number(leaves[2]);
+  return readOwnedAt(type, pointer, length, arena, types);
+}
+
+function readOwnedAt(type, pointer, length, arena, types) {
+  if (isOwnedString(type)) {
+    const bytes = arena.bytes().subarray(pointer, pointer + length);
+    return new TextDecoder().decode(bytes);
+  }
+  const element = vecElement(type);
+  if (!element) throw new Error(`unsupported owned type ${type}`);
+  const layout = layoutOf(element, types);
+  const items = [];
+  for (let index = 0; index < length; index += 1) {
+    items.push(readValue(element, pointer + index * layout.size, arena, types));
+  }
+  return items;
+}
+
 function writeValue(type, value, arena, types) {
   const stored = typeof type === "string" && type.startsWith("&") ? referent(type) : type;
   if (stored === "str" || (typeof stored === "string" && stored.startsWith("["))) {
@@ -200,8 +226,15 @@ function writeAt(type, value, pointer, arena, types) {
     writeScalar(view, pointer, layout.name, value);
     return;
   }
+  if (layout.kind === "string" || layout.kind === "vec") {
+    const written = writeOwned(layout.kind === "string" ? "String" : layout.name, value, arena, types);
+    view.setBigUint64(pointer + layout.pointerOffset, BigInt(written.pointer), true);
+    view.setBigUint64(pointer + layout.capacityOffset, BigInt(written.capacity), true);
+    view.setBigUint64(pointer + layout.lengthOffset, BigInt(written.length), true);
+    return;
+  }
   if (layout.kind === "struct") {
-    for (const field of layout.fields) writeAt(field.layout.kind === "scalar" ? field.layout.name : fieldNameType(type, field.name, types), value[field.name], pointer + field.offset, arena, types);
+    for (const field of layout.fields) writeAt(fieldNameType(type, field.name, types), value[field.name], pointer + field.offset, arena, types);
     return;
   }
   if (layout.kind === "enum") {
@@ -228,6 +261,11 @@ export function readValue(type, pointer, arena, types) {
   const layout = layoutOf(type, types);
   const view = arena.view();
   if (layout.kind === "scalar") return readScalar(view, pointer, layout.name);
+  if (layout.kind === "string" || layout.kind === "vec") {
+    const data = Number(view.getBigUint64(pointer + layout.pointerOffset, true));
+    const length = Number(view.getBigUint64(pointer + layout.lengthOffset, true));
+    return readOwnedAt(layout.kind === "string" ? "String" : layout.name, data, length, arena, types);
+  }
   if (layout.kind === "struct") {
     const object = {};
     const declared = typeof type === "string" ? types[type] : type;

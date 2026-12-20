@@ -92,6 +92,7 @@ export function keepAliveMain(functions) {
 
 function dummyValue(type) {
   if (type === "bool") return "false";
-  if (type === "&str") return "\"\"";
+  if (type === "&str" || type === "String") return "\"\"";
+  if (typeof type === "string" && (type.startsWith("&[") || type.startsWith("Vec<"))) return "[]";
   return "0";
 }

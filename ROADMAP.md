@@ -15,6 +15,8 @@ WasmBridge 0.1.0 is a working bridge for a small set of Rattle functions. The it
 
 ## 0.2 — layouts and returns
 
+These items are implemented on the development branch. They are not a new npm release.
+
 - Ask the compiler for field offsets instead of using the layout rules observed for the example types.
 - Marshal returned `String` and `Vec` values.
 - Add slices of types other than `i32`.
@@ -32,7 +34,7 @@ WasmBridge 0.1.0 is a working bridge for a small set of Rattle functions. The it
 
 - Re-pin when a newer rattle-wasm release compiles the examples and the calls still match.
 - Consider OpenRattle only after a release exists and the same examples pass.
-- Publish npm packages after the owner enables trusted publishing. Until then the package names stay configurable and unpublished.
+- npm packages 0.1.0 are published: `wasm-bridge-js`, `rattle-wasmbridge`, `@wasmbridge/cli`, `@wasmbridge/runtime`, and `@wasmbridge/codegen`. Later versions wait for the owner.
 - A browser compiler is blocked on a WebAssembly build of Rattle. None is pinned.
 
 ## Compatibility policy

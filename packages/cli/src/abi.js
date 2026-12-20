@@ -1,5 +1,5 @@
-import { layoutOf, scalarInfo } from "../../runtime/src/layout.js";
-import { VAL } from "../../runtime/src/wasm.js";
+import { isOwnedString, isOwnedVec, layoutOf, scalarInfo } from "@wasmbridge/runtime/layout";
+import { VAL } from "@wasmbridge/runtime/wasm";
 
 export function inferAbi(fn, wasm, types) {
   const params = [];
@@ -9,6 +9,8 @@ export function inferAbi(fn, wasm, types) {
     const scalar = scalarInfo(fn.result);
     if (scalar && wasm.results.length === 1 && wasm.results[0] === codeOf(scalar.wasm)) {
       returnVia = "scalar";
+    } else if ((isOwnedString(fn.result) || isOwnedVec(fn.result)) && wasm.results.length === 3 && wasm.results.every((item) => item === VAL.i64)) {
+      returnVia = "owned";
     } else if (wasm.results.length > 1) {
       returnVia = "leaves";
     } else if (wasm.results.length === 0 && wasm.params[0] === VAL.i32) {
@@ -28,6 +30,13 @@ export function inferAbi(fn, wasm, types) {
       params.push({ pass: "slice" });
       cursor += 2;
       continue;
+    }
+    if (isOwnedString(param.type) || isOwnedVec(param.type)) {
+      if (wasm.params[cursor] === VAL.i64 && wasm.params[cursor + 1] === VAL.i64 && wasm.params[cursor + 2] === VAL.i64) {
+        params.push({ pass: "owned" });
+        cursor += 3;
+        continue;
+      }
     }
     const scalar = scalarInfo(param.type);
     if (scalar) {

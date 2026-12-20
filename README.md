@@ -15,6 +15,10 @@ These calls were compiled from the Rattle sources in `examples/` and run from No
 - `pick(9)` returned `{ tag: "Number", value: 9 }`
 - `sum([1, 2, 3, 4])` returned `10`
 - `checked_add(800, 800)` was rejected because `a + b < 1000` failed
+- `greet("world")` returned `"hello, world"`
+- `numbers()` returned `[1, 2, 3]`
+- `sum_u8([1, 2, 3, 4])` returned `10`
+- `code({ a: 1, b: 2, c: 3 })` returned `123`
 
 The browser playground calls the same precompiled modules. It does not compile Rattle.
 
@@ -51,7 +55,7 @@ export RATTLE_WASM_HOME="$HOME/rattle-tools/rattle-wasm-v0.1.0-x86_64-linux"
 node packages/cli/src/cli.js build examples/add
 ```
 
-The npm packages are not published. On 20 December 2026 the registry returned 404 for `wasmbridge`, `@wasmbridge/runtime`, `@wasmbridge/cli`, and `@wasmbridge/codegen`.
+Published npm packages at 0.1.0 are `wasm-bridge-js`, `rattle-wasmbridge`, `@wasmbridge/cli`, `@wasmbridge/runtime`, and `@wasmbridge/codegen`. This repository does not publish a new npm version from the current branch.
 
 ## Documentation
 

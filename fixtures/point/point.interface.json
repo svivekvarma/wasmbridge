@@ -20,7 +20,22 @@
           "name": "y",
           "type": "i32"
         }
-      ]
+      ],
+      "layout": {
+        "source": "compiler",
+        "size": 8,
+        "align": 4,
+        "fields": [
+          {
+            "name": "x",
+            "offset": 0
+          },
+          {
+            "name": "y",
+            "offset": 4
+          }
+        ]
+      }
     }
   },
   "functions": [
@@ -107,5 +122,14 @@
     "mapPages": "rattle_map",
     "alloc": "runtime",
     "free": "runtime"
+  },
+  "layouts": {
+    "source": "compiler",
+    "probes": {
+      "wasmbridge_size_Point": 8,
+      "wasmbridge_align_Point": 4,
+      "wasmbridge_off_Point_x": 0,
+      "wasmbridge_off_Point_y": 4
+    }
   }
 }

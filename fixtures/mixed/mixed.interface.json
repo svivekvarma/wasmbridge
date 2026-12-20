@@ -1,0 +1,153 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Mixed",
+  "crate": "mixed",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {
+    "Mixed": {
+      "kind": "struct",
+      "name": "Mixed",
+      "fields": [
+        {
+          "name": "a",
+          "type": "u8"
+        },
+        {
+          "name": "b",
+          "type": "i32"
+        },
+        {
+          "name": "c",
+          "type": "u8"
+        }
+      ],
+      "layout": {
+        "source": "compiler",
+        "size": 8,
+        "align": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 4
+          },
+          {
+            "name": "b",
+            "offset": 0
+          },
+          {
+            "name": "c",
+            "offset": 5
+          }
+        ]
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "code",
+      "params": [
+        {
+          "name": "v",
+          "type": "Mixed"
+        }
+      ],
+      "result": "i32",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          127,
+          127,
+          127
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "leaves"
+          }
+        ]
+      }
+    },
+    {
+      "name": "make_mixed",
+      "params": [],
+      "result": "Mixed",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 19,
+        "params": [],
+        "results": [
+          127,
+          127,
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "leaves",
+        "params": []
+      }
+    },
+    {
+      "name": "bump",
+      "params": [
+        {
+          "name": "v",
+          "type": "Mixed"
+        }
+      ],
+      "result": "Mixed",
+      "requires": [
+        "v.b >= 0 && v.a < 10"
+      ],
+      "ensures": [],
+      "wasm": {
+        "index": 20,
+        "params": [
+          127,
+          127,
+          127
+        ],
+        "results": [
+          127,
+          127,
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "leaves",
+        "params": [
+          {
+            "pass": "leaves"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  },
+  "layouts": {
+    "source": "compiler",
+    "probes": {
+      "wasmbridge_size_Mixed": 8,
+      "wasmbridge_align_Mixed": 4,
+      "wasmbridge_off_Mixed_a": 4,
+      "wasmbridge_off_Mixed_b": 0,
+      "wasmbridge_off_Mixed_c": 5
+    }
+  }
+}

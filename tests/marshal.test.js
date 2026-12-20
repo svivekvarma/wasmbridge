@@ -11,6 +11,14 @@ test("requires checker accepts a satisfied sum bound and rejects a failed one", 
   assert.throws(() => checkRequires(["a + b < 1000"], { a: 800, b: 800 }), /requires failed/);
 });
 
+test("requires checker evaluates comparisons, field access, length, and boolean combinations", () => {
+  checkRequires(["a > 0 && b != 3"], { a: 2, b: 4 });
+  checkRequires(["p.x >= 0 || p.y == -4"], { p: { x: 3, y: -4 } });
+  checkRequires(["text.len() == 5"], { text: "hello" });
+  checkRequires(["values.len() > 0"], { values: [1, 2] });
+  assert.throws(() => checkRequires(["a > 0 && b != 3"], { a: 0, b: 4 }), /requires failed/);
+});
+
 test("point layout is two i32 fields", () => {
   const layout = layoutOf("Point", {
     Point: { kind: "struct", name: "Point", fields: [{ name: "x", type: "i32" }, { name: "y", type: "i32" }] },
@@ -40,7 +48,44 @@ test("type mapping sends integers, strings, and slices to TypeScript", () => {
   assert.equal(tsType("usize"), "bigint");
   assert.equal(tsType("&str"), "string");
   assert.equal(tsType("&[i32]"), "number[]");
+  assert.equal(tsType("&[u8]"), "number[]");
+  assert.equal(tsType("&[i64]"), "bigint[]");
+  assert.equal(tsType("String"), "string");
+  assert.equal(tsType("Vec<i32>"), "number[]");
   assert.equal(tsType("bool"), "boolean");
+});
+
+test("compiler layout offsets override the observed field order", () => {
+  const layout = layoutOf("Mixed", {
+    Mixed: {
+      kind: "struct",
+      name: "Mixed",
+      fields: [
+        { name: "a", type: "u8" },
+        { name: "b", type: "i32" },
+        { name: "c", type: "u8" },
+      ],
+      layout: {
+        source: "compiler",
+        size: 8,
+        align: 4,
+        fields: [
+          { name: "a", offset: 4 },
+          { name: "b", offset: 0 },
+          { name: "c", offset: 5 },
+        ],
+      },
+    },
+  });
+  assert.equal(layout.size, 8);
+  assert.equal(layout.fields.find((field) => field.name === "b").offset, 0);
+  assert.equal(layout.fields.find((field) => field.name === "a").offset, 4);
+});
+
+test("string and vector layouts are 24 bytes", () => {
+  assert.equal(layoutOf("String", {}).size, 24);
+  assert.equal(layoutOf("Vec<i32>", {}).size, 24);
+  assert.equal(layoutOf("Vec<i32>", {}).lengthOffset, 16);
 });
 
 test("parser reads structs, enums, and contracts", () => {

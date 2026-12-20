@@ -15,6 +15,9 @@ const point = await open("point", "point");
 const text = await open("text", "text");
 const choice = await open("choice", "choice");
 const sum = await open("sum", "sum");
+const owned = await open("owned", "owned");
+const bytes = await open("bytes", "bytes");
+const mixed = await open("mixed", "mixed");
 
 const lines = [
   `add(2, 3) = ${add.exports.add(2, 3)}`,
@@ -28,6 +31,11 @@ const lines = [
   `pick(9) = ${JSON.stringify(choice.exports.pick(9))}`,
   `pick(0) = ${JSON.stringify(choice.exports.pick(0))}`,
   `sum([1, 2, 3, 4]) = ${sum.exports.sum([1, 2, 3, 4])}`,
+  `greet("world") = ${owned.exports.greet("world")}`,
+  `numbers() = ${JSON.stringify(owned.exports.numbers())}`,
+  `sum_u8([1, 2, 3, 4]) = ${bytes.exports.sum_u8([1, 2, 3, 4])}`,
+  `sum_i64([1n, 2n, 3n]) = ${bytes.exports.sum_i64([1n, 2n, 3n])}`,
+  `code({ a: 1, b: 2, c: 3 }) = ${mixed.exports.code({ a: 1, b: 2, c: 3 })}`,
 ];
 
 try {

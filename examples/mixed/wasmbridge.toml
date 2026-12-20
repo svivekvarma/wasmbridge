@@ -1,0 +1,8 @@
+[package]
+name = "Mixed"
+crate = "mixed"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["code", "make_mixed", "bump"]

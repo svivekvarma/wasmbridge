@@ -27,6 +27,8 @@ jobs:
           npm pack --workspace @wasmbridge/runtime
           npm pack --workspace @wasmbridge/codegen
           npm pack --workspace @wasmbridge/cli
+          npm pack --workspace wasm-bridge-js
+          npm pack --workspace rattle-wasmbridge
       - name: Publish with provenance
         if: ${{ inputs.publish }}
         run: |

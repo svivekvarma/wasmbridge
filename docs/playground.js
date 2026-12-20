@@ -6,6 +6,9 @@ const examples = {
   text: { crate: "text", fn: "length", args: '"hello"' },
   choice: { crate: "choice", fn: "pick", args: "9" },
   sum: { crate: "sum", fn: "sum", args: "[1,2,3,4]" },
+  owned: { crate: "owned", fn: "greet", args: '"world"' },
+  bytes: { crate: "bytes", fn: "sum_u8", args: "[1,2,3,4]" },
+  mixed: { crate: "mixed", fn: "code", args: '{"a":1,"b":2,"c":3}' },
 };
 
 const example = document.querySelector("#example");

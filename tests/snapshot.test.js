@@ -7,7 +7,7 @@ import { generateBindings } from "../packages/codegen/src/index.js";
 const root = path.resolve(import.meta.dirname, "..");
 
 test("generated declarations match the committed fixtures", () => {
-  for (const name of ["add", "point", "text", "choice", "sum"]) {
+  for (const name of ["add", "point", "text", "choice", "sum", "owned", "bytes", "mixed"]) {
     const iface = JSON.parse(fs.readFileSync(path.join(root, "fixtures", name, `${name}.interface.json`), "utf8"));
     const generated = generateBindings(iface);
     const dts = fs.readFileSync(path.join(root, "fixtures", name, `${name}.d.ts`), "utf8");

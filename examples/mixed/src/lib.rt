@@ -1,0 +1,21 @@
+#![dialect(Rust)]
+
+pub struct Mixed {
+    pub a: u8,
+    pub b: i32,
+    pub c: u8,
+}
+
+pub fn code(v: Mixed) -> i32 {
+    (v.a as i32) * 100 + v.b * 10 + (v.c as i32)
+}
+
+pub fn make_mixed() -> Mixed {
+    Mixed { a: 1, b: 2, c: 3 }
+}
+
+pub fn bump(v: Mixed) -> Mixed
+    requires { v.b >= 0 && v.a < 10 }
+{
+    Mixed { a: v.a, b: v.b + 1, c: v.c }
+}

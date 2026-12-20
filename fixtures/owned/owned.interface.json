@@ -1,0 +1,136 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Owned",
+  "crate": "owned",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {
+    "String": {
+      "kind": "string",
+      "name": "String",
+      "layout": {
+        "source": "compiler",
+        "size": 24,
+        "align": 8,
+        "bytesOffset": 0
+      }
+    },
+    "Vec<i32>": {
+      "kind": "vec",
+      "name": "Vec<i32>",
+      "layout": {
+        "source": "compiler",
+        "size": 24,
+        "align": 8,
+        "pointerOffset": 0,
+        "capacityOffset": 8,
+        "lengthOffset": 16
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "greet",
+      "params": [
+        {
+          "name": "name",
+          "type": "&str"
+        }
+      ],
+      "result": "String",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 17,
+        "params": [
+          126,
+          126
+        ],
+        "results": [
+          126,
+          126,
+          126
+        ]
+      },
+      "abi": {
+        "returnVia": "owned",
+        "params": [
+          {
+            "pass": "slice"
+          }
+        ]
+      }
+    },
+    {
+      "name": "numbers",
+      "params": [],
+      "result": "Vec<i32>",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [],
+        "results": [
+          126,
+          126,
+          126
+        ]
+      },
+      "abi": {
+        "returnVia": "owned",
+        "params": []
+      }
+    },
+    {
+      "name": "echo",
+      "params": [
+        {
+          "name": "text",
+          "type": "String"
+        }
+      ],
+      "result": "String",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 19,
+        "params": [
+          126,
+          126,
+          126
+        ],
+        "results": [
+          126,
+          126,
+          126
+        ]
+      },
+      "abi": {
+        "returnVia": "owned",
+        "params": [
+          {
+            "pass": "owned"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  },
+  "layouts": {
+    "source": "compiler",
+    "probes": {
+      "wasmbridge_size_String": 24,
+      "wasmbridge_align_String": 8,
+      "wasmbridge_size_Vec_i32_": 24,
+      "wasmbridge_align_Vec_i32_": 8
+    }
+  }
+}

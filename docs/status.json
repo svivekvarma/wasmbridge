@@ -1,27 +1,29 @@
 {
   "updated": "2026-12-20",
-  "summary": "WasmBridge 0.1.0 can compile a small set of Rattle functions with the pinned toolchain and call them from Node and the browser. It is not a complete Rattle FFI.",
+  "summary": "WasmBridge 0.1.0 is published on npm. The repository branch also contains the 0.2 layouts-and-returns work: compiler field offsets, returned String and Vec, slices other than i32, comparison with rattle interpret, and a larger requires subset. It is not a complete Rattle FFI.",
   "working": [
     "Compile a single Rattle source file with rattleup's build of Rattle 3237c1496 and rattle-wasm v0.1.0, then export chosen functions by name.",
-    "Call exported functions from Node: i32, bool, u8, usize, &str, &[i32], a two-field i32 struct passed and returned by value, and an enum with an empty variant and a one-i32 variant.",
+    "Ask the pinned compiler for struct and enum size, alignment, and field offsets, and record those offsets in the interface.",
+    "Call exported functions from Node: i32, bool, u8, usize, i64, &str, &[i32], &[u8], &[u16], &[i64], a two-field i32 struct, a reordered Mixed struct, an enum with an empty variant and a one-i32 variant, returned String, and returned Vec<i32>.",
     "Generate an interface JSON file, JavaScript glue, and TypeScript declarations.",
-    "Check a small set of requires clauses at the JavaScript boundary: comparisons with an integer, and a + b < integer.",
-    "Run the committed examples in the browser playground. The playground calls precompiled modules. It does not compile Rattle in the browser."
+    "Check requires clauses at the JavaScript boundary: comparisons, arithmetic, field access, len(), and && / || combinations. Full AnTT evaluation is out of scope.",
+    "Drive rattle interpret with a generated program for an exported function and compare the printed result with the bridge call.",
+    "Run the committed examples in the browser playground. The playground calls precompiled modules. It does not compile Rattle in the browser.",
+    "Published npm packages at 0.1.0: wasm-bridge-js, rattle-wasmbridge, @wasmbridge/cli, @wasmbridge/runtime, and @wasmbridge/codegen."
   ],
   "partial": [
-    "Memory layouts are inferred for the types listed above. Other structs and enums are not claimed to marshal correctly.",
+    "Memory layouts for user structs and enums come from compiler probes. Nested library types beyond String and Vec are not claimed.",
     "ensures clauses are copied into the interface and the TypeScript comments. They are not checked at run time.",
-    "requires clauses that are not one of the two supported shapes are recorded and not evaluated.",
+    "requires clauses that the JavaScript evaluator cannot parse are recorded and not evaluated.",
     "Runtime alloc grows WebAssembly memory. free resets the bump pointer and does not run Rattle destructors.",
-    "Comparison with Rattle's interpreter was done for whole programs that return from main, not for each exported function in isolation."
+    "Returned String and Vec values are copied out of module memory. The bridge does not free the original Rattle allocation."
   ],
   "unsupported": [
     "Compiling Rattle in the browser.",
-    "Generics, traits, methods, closures, and functions that return String or Vec.",
+    "Generics other than the Vec<T> instances used by an exported function, traits, methods, and closures.",
     "Calling Rattle from a threaded module. The bridge instantiates the non-threaded module shape.",
     "Foreign functions. rattle-wasm compiles them to traps.",
-    "Proof checking. Builds use the compiler's unproved MIR output.",
-    "npm packages. The names were unclaimed on 2026-12-20 and publishing waits for the owner."
+    "Proof checking. Builds use the compiler's unproved MIR output."
   ],
   "upstream": {
     "rattle": {
@@ -43,7 +45,7 @@
       "repository": "https://github.com/Tom-R-Main/OpenRattle",
       "headWhenChecked": "c8517a9a5791e2d5b31cd0b4e5c8c9bcfa983dcd",
       "releases": [],
-      "note": "Community fork. WasmBridge 0.1.0 does not build against OpenRattle."
+      "note": "Community fork. WasmBridge does not build against OpenRattle."
     }
   }
 }
