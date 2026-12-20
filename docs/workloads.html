@@ -65,13 +65,13 @@ const checksum = adler.adler32(bytes);</pre>
         <tr><th>Workload</th><th>Input</th><th>WasmBridge</th><th>JavaScript</th><th>Direct export</th></tr>
       </thead>
       <tbody>
-        <tr><td>Adler-32</td><td>1,048,576 bytes</td><td>223.007 ms</td><td>3.846 ms</td><td>4.624 ms</td></tr>
-        <tr><td>Book walk</td><td>4,096 levels</td><td>1.816 ms</td><td>0.112 ms</td><td>0.199 ms</td></tr>
-        <tr><td>Voxel march</td><td>16,384 rays on 128×128 heights</td><td>3.398 ms</td><td>0.493 ms</td><td>0.637 ms</td></tr>
-        <tr><td>Matrix-vector checksum</td><td>128×128</td><td>2.993 ms</td><td>0.021 ms</td><td>0.221 ms</td></tr>
+        <tr><td>Adler-32</td><td>1,048,576 bytes</td><td>7.247 ms</td><td>3.846 ms</td><td>4.636 ms</td></tr>
+        <tr><td>Book walk</td><td>4,096 levels</td><td>0.254 ms</td><td>0.108 ms</td><td>0.171 ms</td></tr>
+        <tr><td>Voxel march</td><td>16,384 rays on 128×128 heights</td><td>0.597 ms</td><td>0.489 ms</td><td>0.642 ms</td></tr>
+        <tr><td>Matrix-vector checksum</td><td>128×128</td><td>0.162 ms</td><td>0.021 ms</td><td>0.211 ms</td></tr>
       </tbody>
     </table>
-    <p>On these inputs the WasmBridge call was slower than the JavaScript version and slower than the direct export. The direct WebAssembly call stayed close to JavaScript for Adler-32, so the extra WasmBridge time is the bridge marshal, which copies each slice element into module memory on every call. These measurements do not show a speed benefit from the bridge. The measured benefit is the typed call: 5 lines for the Adler-32 caller, against 13 lines for the hand-written export path.</p>
+    <p>The first measurement, before bulk slice copies, was Adler-32 223.007 ms, book walk 1.816 ms, voxel march 3.398 ms, and matrix-vector 2.993 ms through WasmBridge. The bridge then copied each slice element into module memory on every call. After bulk copies, the same inputs returned the same results. WasmBridge Adler-32 is 7.247 ms, still slower than JavaScript at 3.846 ms and the direct export at 4.636 ms. These measurements do not show a speed benefit from the bridge over JavaScript. The measured benefit is the typed call: 5 lines for the Adler-32 caller, against 13 lines for the hand-written export path.</p>
     <p>A timing for Lanternwold, zlib, the ray tracer, or MoteR through WasmBridge was not measured, because those programs did not run through the current bridge.</p>
     <p>Machine-readable numbers are in <a href="workloads-measurements.json">workloads-measurements.json</a>.</p>
     <h2>Recorded limitations</h2>

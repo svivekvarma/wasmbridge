@@ -65,11 +65,32 @@ test("docs build copies main runtime and fixtures, including owned and requires.
   const site = path.join(root, "site");
   assert.equal(fs.existsSync(path.join(site, "fixtures", "owned", "owned.wasm")), true);
   assert.equal(fs.existsSync(path.join(site, "runtime", "requires.js")), true);
+  assert.equal(fs.existsSync(path.join(site, "404.html")), true);
+  assert.match(fs.readFileSync(path.join(site, "404.html"), "utf8"), /<base href="\/">/);
+  assert.equal(fs.existsSync(path.join(site, "_headers")), true);
+  assert.equal(fs.existsSync(path.join(site, "workloads.html")), true);
   assert.equal(fs.existsSync(path.join(site, "fixtures", "greet", "greet.wasm")), false);
   const owned = fs.readFileSync(path.join(site, "fixtures", "owned", "owned.wasm"));
   assert.equal(owned.subarray(0, 4).toString("binary"), "\0asm");
   const playground = fs.readFileSync(path.join(site, "playground.js"), "utf8");
   assert.match(playground, /crate: "owned"/);
+});
+
+test("changelog, snapshot notice, and upstream workflow record merged work", () => {
+  const changelog = read("CHANGELOG.md");
+  assert.match(changelog, /pull request #6/i);
+  assert.match(changelog, /pull request #16/i);
+  assert.match(changelog, /issues\/31/);
+  assert.match(read("docs/REVIEW_GUIDELINES.md"), /Every merged change and every published release/);
+  assert.match(read(".github/pull_request_template.md"), /CHANGELOG\.md/);
+  assert.match(read("deployed/cloudflare-pages/NOTICE"), /rattle-wasm v0\.1\.0/);
+  assert.match(read("deployed/cloudflare-pages/README.md"), /Apache-2\.0/);
+  assert.equal(fs.existsSync(path.join(root, "deployed", "cloudflare-pages", "NOTICE.rattle-wasm")), true);
+  const compat = read(".github/workflows/compat.yml");
+  assert.match(compat, /issues: write/);
+  assert.match(compat, /scripts\/check-upstream\.mjs/);
+  assert.match(read("compat/upstream-heads.txt"), /rattle=3237c1496bb7566637d2bacf51c67d8c984d4e56/);
+  assert.match(read("docs/roadmap.html"), /Implemented on this branch/);
 });
 
 test("live Cloudflare snapshot is recorded and is not the docs build source", () => {
@@ -93,7 +114,9 @@ test("workloads page keeps the example justifications and the measured compariso
   assert.match(html, /adler32/);
   assert.match(html, /march_hits/);
   assert.match(html, /matvec_checksum/);
-  assert.match(html, /do not show a speed benefit from the bridge/);
+  assert.match(html, /do not show a speed benefit from the bridge over JavaScript/);
+  assert.match(html, /7\.247 ms/);
+  assert.match(html, /223\.007 ms/);
   assert.match(html, /<footer>WasmBridge 0\.1\.0<\/footer>/);
   const measurements = JSON.parse(read("docs/workloads-measurements.json"));
   assert.equal(measurements.workloads.length, 4);
@@ -143,6 +166,8 @@ test("docs workflow deploys main to the existing Cloudflare Pages project", () =
   assert.match(workflow, /secrets\.CLOUDFLARE_API_TOKEN/);
   assert.match(workflow, /secrets\.CLOUDFLARE_ACCOUNT_ID/);
   assert.match(workflow, /github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /cancel-in-progress: false/);
+  assert.match(workflow, /group: docs-site-production/);
   assert.doesNotMatch(workflow, /actions\/deploy-pages/);
   assert.doesNotMatch(workflow, /actions\/upload-pages-artifact/);
   assert.doesNotMatch(workflow, /pull_request/);

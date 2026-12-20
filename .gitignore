@@ -1,6 +1,7 @@
 node_modules/
 examples/*/dist/
 site/
+compat/upstream-heads.latest.txt
 .wrangler/
 *.log
 .DS_Store
