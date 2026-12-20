@@ -18,6 +18,7 @@ Every merged change and every published release updates this file. Each entry li
 
 ### Features added
 
+- Rewrite `README.md` so a reader can see the purpose of WasmBridge, why the project exists, what a developer can do, the current limits, and direct links to the playground and documentation pages.
 - Ask the compiler for field offsets instead of using only the layout rules observed for the first example types. Pull request #1.
 - Marshal returned `String` and `Vec` values. Pull request #1.
 - Add slices of types other than `i32`. Pull request #1.
