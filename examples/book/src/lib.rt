@@ -1,0 +1,40 @@
+#![dialect(Rust)]
+
+// Original WasmBridge example. It walks one side of a static book of
+// integer prices and quantities. It is not a copy of rattle-orderbook.
+
+pub fn walk_buy(prices: &[i64], quantities: &[i64], requested: i64) -> i64
+    requires { prices.len() == quantities.len() && requested > 0 }
+{
+    let mut filled = 0i64;
+    let mut weighted = 0i64;
+    let mut i = 0;
+    while i < prices.len() {
+        let remaining = requested - filled;
+        if remaining == 0 {
+            break;
+        }
+        let quantity = if remaining < quantities[i] { remaining } else { quantities[i] };
+        filled += quantity;
+        weighted += prices[i] * quantity;
+        i += 1;
+    }
+    if filled == 0 { 0 } else { weighted / filled }
+}
+
+pub fn filled_buy(prices: &[i64], quantities: &[i64], requested: i64) -> i64
+    requires { prices.len() == quantities.len() && requested > 0 }
+{
+    let mut filled = 0i64;
+    let mut i = 0;
+    while i < prices.len() {
+        let remaining = requested - filled;
+        if remaining == 0 {
+            break;
+        }
+        let quantity = if remaining < quantities[i] { remaining } else { quantities[i] };
+        filled += quantity;
+        i += 1;
+    }
+    filled
+}

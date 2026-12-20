@@ -2,7 +2,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { buildProject } from "../packages/cli/src/compile.js";
 
-const examples = ["add", "point", "text", "choice", "sum", "owned", "bytes", "mixed"];
+const examples = [
+  "add",
+  "point",
+  "text",
+  "choice",
+  "sum",
+  "owned",
+  "bytes",
+  "mixed",
+  "book",
+  "adler",
+  "voxel",
+  "matvec",
+  "finance-pricing",
+  "orderbook-quantity",
+];
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
 for (const name of examples) {

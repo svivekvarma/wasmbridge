@@ -16,6 +16,8 @@
     "test:integration": "node --test tests/integration.test.js",
     "build:docs": "node scripts/build-docs.mjs",
     "build:fixtures": "node scripts/build-fixtures.mjs",
-    "example": "node examples/run-node.mjs"
+    "example": "node examples/run-node.mjs",
+    "example:workloads": "node examples/run-workloads.mjs",
+    "bench:workloads": "node examples/bench-workloads.mjs"
   }
 }

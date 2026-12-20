@@ -1,0 +1,17 @@
+//! Small arithmetic kernel written in plain Rattle.
+#![dialect(Rattle)]
+
+#[total]
+pub fn take_quantity(requested: u64, available: u64) -> u64
+    ensures { (result ≤ requested) × (result ≤ available) }
+{
+    if requested < available { requested } else { available }
+}
+
+#[total]
+pub fn distance(low: u128, high: u128) -> u128
+    requires { low ≤ high }
+    ensures { low + result ≡ high }
+{
+    high - low
+}

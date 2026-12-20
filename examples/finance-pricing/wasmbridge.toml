@@ -1,0 +1,8 @@
+[package]
+name = "FinancePricing"
+crate = "finance_pricing"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["spread", "midpoint", "fee"]

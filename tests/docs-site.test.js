@@ -86,6 +86,20 @@ test("live Cloudflare snapshot is recorded and is not the docs build source", ()
   assert.match(read("docs/playground.js"), /crate: "owned"/);
 });
 
+test("workloads page keeps the example justifications and the measured comparison", () => {
+  const html = read("docs/workloads.html");
+  assert.match(html, /Why WasmBridge fits/);
+  assert.match(html, /walk_buy/);
+  assert.match(html, /adler32/);
+  assert.match(html, /march_hits/);
+  assert.match(html, /matvec_checksum/);
+  assert.match(html, /do not show a speed benefit from the bridge/);
+  assert.match(html, /<footer>WasmBridge 0\.1\.0<\/footer>/);
+  const measurements = JSON.parse(read("docs/workloads-measurements.json"));
+  assert.equal(measurements.workloads.length, 4);
+  assert.equal(measurements.method.runs, 21);
+});
+
 test("docs workflow deploys main to the existing Cloudflare Pages project", () => {
   const workflow = read(".github/workflows/pages.yml");
   assert.match(workflow, /pages deploy site --project-name=wasmbridge --branch=main/);

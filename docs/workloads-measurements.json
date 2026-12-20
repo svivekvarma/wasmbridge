@@ -1,0 +1,74 @@
+{
+  "measuredAt": "2026-12-20T17:10:35.983Z",
+  "machine": {
+    "platform": "Linux 6.12.120+",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 4,
+    "node": "v22.24.0"
+  },
+  "method": {
+    "warmup": 8,
+    "runs": 21,
+    "statistic": "median of per-call wall times from performance.now()",
+    "wasmbridge": "loadBridge, generated bind wrapper, then the typed export. Adler-32 is passed a Uint8Array.",
+    "javascript": "the same algorithm written in JavaScript",
+    "direct": "WebAssembly instantiate, host bind, manual slice marshal, raw export, no generated glue"
+  },
+  "callerLines": {
+    "wasmbridge": 5,
+    "handWrittenWasm": 13,
+    "wasmbridgeSource": "import { loadBridge } from \"@wasmbridge/runtime\";\nimport { bindAdler } from \"./adler.js\";\n\nconst bridge = await loadBridge({ wasm: \"adler.wasm\", interface: \"adler.interface.json\" });\nconst adler = bindAdler(bridge);\nconst checksum = adler.adler32(bytes);",
+    "handWrittenSource": "import { createHost } from \"@wasmbridge/runtime/host\";\n\nconst bytes = new Uint8Array(await (await fetch(\"adler.wasm\")).arrayBuffer());\nconst module = await WebAssembly.compile(bytes);\nconst host = createHost({ stderr() {}, stdout() {} });\nconst instance = await WebAssembly.instantiate(module, host.imports(module));\nhost.bind(instance);\nconst memory = instance.exports.memory;\nconst pointer = 65536;\nif (pointer + input.length > memory.buffer.byteLength) {\n  memory.grow(Math.ceil((pointer + input.length - memory.buffer.byteLength) / 65536));\n}\nnew Uint8Array(memory.buffer).set(input, pointer);\nconst checksum = instance.exports.adler32(BigInt(pointer), BigInt(input.length));"
+  },
+  "workloads": [
+    {
+      "id": "adler",
+      "title": "Adler-32 of a 1 MiB buffer",
+      "input": "1,048,576 bytes, values i & 255",
+      "result": 1185183625,
+      "wasmbridgeMedianMs": 223.00699299999997,
+      "javascriptMedianMs": 3.8457259999995586,
+      "directMedianMs": 4.623766999999134,
+      "wasmbridgeMinMs": 213.7217380000002,
+      "javascriptMinMs": 3.837539999999535,
+      "directMinMs": 4.59626500000013
+    },
+    {
+      "id": "book",
+      "title": "Buy-side book walk over 4,096 levels",
+      "input": "4,096 prices and quantities, requested 80,000,000 ticks",
+      "result": "100000799",
+      "wasmbridgeMedianMs": 1.8162120000006325,
+      "javascriptMedianMs": 0.11235099999976228,
+      "directMedianMs": 0.19904099999985192,
+      "wasmbridgeMinMs": 1.7619050000002972,
+      "javascriptMinMs": 0.025654000000031374,
+      "directMinMs": 0.1756439999999202
+    },
+    {
+      "id": "voxel",
+      "title": "Voxel height-field march, 16,384 rays",
+      "input": "128 by 128 heights, 16,384 rays, 64 downward steps",
+      "result": 16384,
+      "wasmbridgeMedianMs": 3.398329000000558,
+      "javascriptMedianMs": 0.49312099999951897,
+      "directMedianMs": 0.6373729999995703,
+      "wasmbridgeMinMs": 3.3140769999999975,
+      "javascriptMinMs": 0.4825190000001385,
+      "directMinMs": 0.6250820000004751
+    },
+    {
+      "id": "matvec",
+      "title": "Integer matrix-vector checksum, 128 by 128",
+      "input": "128 by 128 matrix and length-128 vector of small integers",
+      "result": 12,
+      "wasmbridgeMedianMs": 2.9933329999994385,
+      "javascriptMedianMs": 0.021220999999968626,
+      "directMedianMs": 0.2208920000002763,
+      "wasmbridgeMinMs": 2.942434999999932,
+      "javascriptMinMs": 0.021140000000741566,
+      "directMinMs": 0.21690399999988585
+    }
+  ]
+}

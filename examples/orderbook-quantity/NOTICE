@@ -1,0 +1,10 @@
+This example copies src/pricing.rt from
+https://github.com/dalangdalang934/rattle-orderbook
+at commit f0eaf744bc61846a31dea5b295055d7daad7bcc7.
+
+The file is unmodified. Copyright (c) 2026 HoldWins Quant Engineering.
+License: MIT. See LICENSE in this folder.
+
+WasmBridge exports take_quantity. The other function, distance, takes and
+returns u128. The current bridge does not marshal u128. The simulate
+function lives in another file of that crate.

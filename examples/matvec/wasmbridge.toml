@@ -1,0 +1,8 @@
+[package]
+name = "Matvec"
+crate = "matvec"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["matvec_checksum"]
