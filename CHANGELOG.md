@@ -38,7 +38,6 @@ Every merged change and every published release updates this file. Each entry li
 
 ### Issues fixed
 
-- The repository README did not link to the live playground at https://wasmbridge.com/playground, and it did not state the project purpose, the reason the project exists, and the current limits in one place.
 - Production Pages deployments can overlap and publish stale content: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/20
 - The Cloudflare Pages snapshot copied vendored host files without the Apache-2.0 notice: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/21
 - The upstream compatibility workflow did not record changes or open issues: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/22
