@@ -100,6 +100,43 @@ test("workloads page keeps the example justifications and the measured compariso
   assert.equal(measurements.method.runs, 21);
 });
 
+test("copied third-party finance examples and their public recommendations are gone", () => {
+  for (const name of ["book", "adler", "voxel", "matvec"]) {
+    assert.equal(fs.existsSync(path.join(root, "examples", name, "src", "lib.rt")), true);
+    assert.equal(fs.existsSync(path.join(root, "fixtures", name, `${name}.wasm`)), true);
+  }
+  assert.equal(fs.existsSync(path.join(root, "examples", "finance-pricing")), false);
+  assert.equal(fs.existsSync(path.join(root, "examples", "orderbook-quantity")), false);
+  assert.equal(fs.existsSync(path.join(root, "fixtures", "finance-pricing")), false);
+  assert.equal(fs.existsSync(path.join(root, "fixtures", "orderbook-quantity")), false);
+
+  const forbidden = [
+    "dalangdalang934/rattle-finance",
+    "dalangdalang934/rattle-orderbook",
+    "rattle-finance",
+    "rattle-orderbook",
+    "finance-pricing",
+    "orderbook-quantity",
+  ];
+  const files = [
+    "docs/workloads.html",
+    "docs/status.json",
+    "CHANGELOG.md",
+    "examples/book/NOTICE",
+    "examples/book/src/lib.rt",
+    "examples/run-workloads.mjs",
+    "tests/workloads.test.js",
+    "tests/snapshot.test.js",
+    "scripts/build-fixtures.mjs",
+  ];
+  for (const file of files) {
+    const text = read(file);
+    for (const needle of forbidden) {
+      assert.equal(text.includes(needle), false, `${file} still mentions ${needle}`);
+    }
+  }
+});
+
 test("docs workflow deploys main to the existing Cloudflare Pages project", () => {
   const workflow = read(".github/workflows/pages.yml");
   assert.match(workflow, /pages deploy site --project-name=wasmbridge --branch=main/);

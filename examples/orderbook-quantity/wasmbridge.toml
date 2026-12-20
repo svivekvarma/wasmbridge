@@ -1,8 +1,0 @@
-[package]
-name = "OrderbookQuantity"
-crate = "orderbook_quantity"
-source = "src/lib.rt"
-out = "dist"
-
-[exports]
-functions = ["take_quantity"]
