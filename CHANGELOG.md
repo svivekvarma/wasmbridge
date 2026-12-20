@@ -16,9 +16,9 @@
 - Compare exported functions with `rattle interpret`.
 - Evaluate more `requires` forms. Full AnTT evaluation stays out of scope.
 - Add runnable real-world workload examples: a static book walk, Adler-32 of a byte buffer, a voxel height-field march, and an integer matrix-vector checksum.
-- Call the copied `rattle-finance` pricing kernels `spread`, `midpoint`, and `fee`, and the copied `rattle-orderbook` kernel `take_quantity`.
 - Add a Workloads page that states what each example does, how a TypeScript or JavaScript caller uses the generated types, why the example fits the current bridge, and the measured comparison.
 - Record that those measurements do not show a speed benefit from the bridge. The measured benefit is the shorter typed caller.
+- Remove the copied third-party finance and quantity examples, their generated fixtures, and the public links that recommended those repositories. The original book walk, Adler-32, voxel march, and matrix-vector examples remain.
 
 ### Issues fixed
 
@@ -28,8 +28,6 @@
 ### Limitations recorded
 
 - Lanternwold does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/7
-- The rattle-orderbook simulator does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/8
-- The rattle-finance library as a whole does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/9
 - Anthropic zlib does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/10
 - The Anthropic ray tracer does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/11
 - No Rattle language-model engine runs through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/12

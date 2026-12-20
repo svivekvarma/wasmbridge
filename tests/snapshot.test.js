@@ -20,8 +20,6 @@ test("generated declarations match the committed fixtures", () => {
     ["adler", "adler"],
     ["voxel", "voxel"],
     ["matvec", "matvec"],
-    ["finance-pricing", "finance_pricing"],
-    ["orderbook-quantity", "orderbook_quantity"],
   ];
   for (const [name, crate] of fixtures) {
     const iface = JSON.parse(fs.readFileSync(path.join(root, "fixtures", name, `${crate}.interface.json`), "utf8"));

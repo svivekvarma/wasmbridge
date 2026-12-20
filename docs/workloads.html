@@ -30,7 +30,7 @@ const checksum = adler.adler32(bytes);</pre>
       <p><strong>Problem.</strong> A Node service that estimates a market-order fill walks one side of a book of integer prices and quantities and returns the volume-weighted average price.</p>
       <p><strong>Call.</strong> <code>walk_buy(prices, quantities, requested)</code> and <code>filled_buy(...)</code> take <code>bigint[]</code> and a <code>bigint</code>. The generated TypeScript declaration names those types. <code>walk_buy([100n, 101n], [2n, 2n], 3n)</code> returned <code>100n</code>. <code>filled_buy</code> returned <code>3n</code>.</p>
       <p><strong>Why WasmBridge fits.</strong> The walk is a pure function of slices and a scalar, which the current bridge can marshal. The caller stays in JavaScript and receives a typed result. The requires check rejects a length mismatch before the module runs.</p>
-      <p><strong>What the candidate crate does.</strong> <a href="https://github.com/dalangdalang934/rattle-orderbook">rattle-orderbook</a> is MIT-licensed. Its library is split across <code>lib.rt</code>, <code>engine.rt</code>, and <code>pricing.rt</code>, and <code>simulate</code> returns a <code>Result</code>. WasmBridge compiles one source file. A build of the unmodified <code>lib.rt</code> failed because <code>simulate</code> is not in that file. The kernel <code>take_quantity</code> from the copied <code>pricing.rt</code> did compile and returned <code>3n</code> for <code>take_quantity(3n, 5n)</code>. <code>distance</code> uses <code>u128</code>, which the bridge does not marshal. The runnable book walk in <code>examples/book</code> is original WasmBridge code, not a copy of that crate.</p>
+      <p><strong>What this example is.</strong> The runnable book walk in <code>examples/book</code> is original WasmBridge code. It is a one-file kernel over integer slices, which the current bridge can compile and call.</p>
     </div>
 
     <h2>Heavy data: Adler-32</h2>
@@ -58,11 +58,6 @@ const checksum = adler.adler32(bytes);</pre>
       <p><strong>Other heavy data.</strong> Anthropic’s <a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer">ray tracer</a> is a multi-crate renderer that uses <code>f64</code>, SIMD, and threads. The current bridge compiles one source file and does not call a threaded module. It was not run through WasmBridge. The README’s comparison with Embree is an outside result.</p>
     </div>
 
-    <h2>Finance pricing kernels that did compile</h2>
-    <div class="card">
-      <p><a href="https://github.com/dalangdalang934/rattle-finance">rattle-finance</a> is MIT-licensed. Its library is several files plus a command-line program. The unmodified <code>src/pricing.rt</code> file did compile. <code>spread(100n, 105n)</code> returned <code>5n</code>, <code>midpoint(100n, 105n)</code> returned <code>102n</code>, and <code>fee(100000000n, 10n)</code> returned <code>100000n</code>. Those three calls use <code>u64</code>, which this branch ran. The rest of the finance crate was not compiled as one WasmBridge source file. The copied file keeps its MIT notice in <code>examples/finance-pricing</code>.</p>
-    </div>
-
     <h2>Measured comparison</h2>
     <p>Measured on 20 December 2026 on Linux 6.12.120+, x64, Intel Xeon Processor, 4 cores, Node v22.24.0. Each time is the median of 21 calls after 8 warmup calls, using <code>performance.now()</code>. WasmBridge means <code>loadBridge</code>, the generated bind wrapper, and the typed export. Direct means instantiate, host bind, manual slice marshal, and the raw export, with no generated glue. JavaScript means the same algorithm written in JavaScript. Input sizes are in the table. The three paths returned the same value for each workload.</p>
     <table>
@@ -77,13 +72,11 @@ const checksum = adler.adler32(bytes);</pre>
       </tbody>
     </table>
     <p>On these inputs the WasmBridge call was slower than the JavaScript version and slower than the direct export. The direct WebAssembly call stayed close to JavaScript for Adler-32, so the extra WasmBridge time is the bridge marshal, which copies each slice element into module memory on every call. These measurements do not show a speed benefit from the bridge. The measured benefit is the typed call: 5 lines for the Adler-32 caller, against 13 lines for the hand-written export path.</p>
-    <p>The finance and quantity kernels were run for correctness and were not timed. A timing for Lanternwold, zlib, the ray tracer, or MoteR through WasmBridge was not measured, because those programs did not run through the current bridge.</p>
+    <p>A timing for Lanternwold, zlib, the ray tracer, or MoteR through WasmBridge was not measured, because those programs did not run through the current bridge.</p>
     <p>Machine-readable numbers are in <a href="workloads-measurements.json">workloads-measurements.json</a>.</p>
     <h2>Recorded limitations</h2>
     <ul>
       <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/7">Issue 7</a>: Lanternwold does not run through the current bridge.</li>
-      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/8">Issue 8</a>: the rattle-orderbook simulator does not run through the current bridge.</li>
-      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/9">Issue 9</a>: the rattle-finance library as a whole does not run through the current bridge.</li>
       <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/10">Issue 10</a>: Anthropic zlib does not run through the current bridge.</li>
       <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/11">Issue 11</a>: the Anthropic ray tracer does not run through the current bridge.</li>
       <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/12">Issue 12</a>: no Rattle language-model engine runs through the current bridge.</li>
