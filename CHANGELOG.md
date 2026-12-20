@@ -10,6 +10,7 @@
 
 ### Features added
 
+- Rewrite `README.md` so a reader can see the purpose of WasmBridge, why the project exists, what a developer can do, the current limits, and direct links to the playground and documentation pages.
 - Ask the compiler for field offsets instead of using only the layout rules observed for the first example types.
 - Marshal returned `String` and `Vec` values.
 - Add slices of types other than `i32`.
@@ -22,6 +23,7 @@
 
 ### Issues fixed
 
+- The repository README did not link to the live playground at https://wasmbridge.com/playground, and it did not state the project purpose, the reason the project exists, and the current limits in one place.
 - No previously filed GitHub issue is closed by the workload examples. The repository had no open issues when this change was prepared.
 - The small committed examples remain the playground calls. The new workloads sit beside them and do not replace `add`, `greet`, or the other 0.2 fixtures.
 
