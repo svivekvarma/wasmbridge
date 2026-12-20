@@ -15,8 +15,6 @@ const examples = [
   "adler",
   "voxel",
   "matvec",
-  "finance-pricing",
-  "orderbook-quantity",
 ];
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 

@@ -1,7 +1,7 @@
 #![dialect(Rust)]
 
 // Original WasmBridge example. It walks one side of a static book of
-// integer prices and quantities. It is not a copy of rattle-orderbook.
+// integer prices and quantities.
 
 pub fn walk_buy(prices: &[i64], quantities: &[i64], requested: i64) -> i64
     requires { prices.len() == quantities.len() && requested > 0 }

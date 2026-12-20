@@ -25,9 +25,9 @@ Every merged change and every published release updates this file. Each entry li
 - Evaluate more `requires` forms. Full AnTT evaluation stays out of scope. Pull request #1.
 - Record the live Cloudflare Pages site and deploy `main` to the existing Pages project `wasmbridge`. Pull request #6: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/6
 - Add runnable real-world workload examples: a static book walk, Adler-32 of a byte buffer, a voxel height-field march, and an integer matrix-vector checksum. Pull request #16: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/16
-- Call the copied `rattle-finance` pricing kernels `spread`, `midpoint`, and `fee`, and the copied `rattle-orderbook` kernel `take_quantity`. Pull request #16.
 - Add a Workloads page that states what each example does, how a TypeScript or JavaScript caller uses the generated types, why the example fits the current bridge, and the measured comparison. Pull request #16.
 - Record that those measurements do not show a speed benefit from the bridge. The measured benefit is the shorter typed caller. Pull request #16.
+- Remove the copied third-party finance and quantity examples, their generated fixtures, and the public links that recommended those repositories. The original book walk, Adler-32, voxel march, and matrix-vector examples remain. Pull request #33: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/33
 - Copy scalar slices into module memory in bulk, including a `Uint8Array` passed to Adler-32, without changing call results. On the same machine, Adler-32 of 1 MiB went from 211.478 ms to 7.247 ms.
 - Record upstream Rattle, rattle-wasm, and OpenRattle heads and open a labeled issue when a recorded head changes. Pins stay unchanged unless compatibility tests pass.
 - Require a changelog entry for every merged change and every published release.
@@ -47,8 +47,6 @@ Every merged change and every published release updates this file. Each entry li
 ### Limitations recorded
 
 - Lanternwold does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/7
-- The rattle-orderbook simulator does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/8
-- The rattle-finance library as a whole does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/9
 - Anthropic zlib does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/10
 - The Anthropic ray tracer does not run through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/11
 - No Rattle language-model engine runs through the current bridge: https://github.com/tuskerenterpriseslimited/wasmbridge/issues/12

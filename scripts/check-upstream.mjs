@@ -96,22 +96,26 @@ function formatRecord(record) {
 }
 
 function ensureLabel() {
-  spawnSync("gh", ["label", "create", "upstream", "--color", "5319e7", "--description", "Change or tracking for Anthropic Rattle, rattle-wasm, or OpenRattle"], {
+  const created = spawnSync("gh", ["label", "create", "upstream", "--color", "5319e7", "--description", "Change or tracking for Anthropic Rattle, rattle-wasm, or OpenRattle"], {
     encoding: "utf8",
   });
+  if (created.status !== 0 && !/already exists/i.test(`${created.stderr}${created.stdout}`)) {
+    throw new Error(`failed to ensure the upstream label\n${created.stderr}`);
+  }
 }
 
 function openIssue(source, previous, current, pin) {
   const title = `[upstream] ${source.name} main moved from ${previous.slice(0, 12)} to ${current.slice(0, 12)}`;
-  const existing = spawnSync("gh", ["issue", "list", "--state", "open", "--search", `${title} in:title`, "--json", "number,title"], {
+  const existing = spawnSync("gh", ["issue", "list", "--state", "all", "--search", `${title} in:title`, "--json", "number,title,state"], {
     encoding: "utf8",
   });
-  if (existing.status === 0) {
-    const items = JSON.parse(existing.stdout || "[]");
-    if (items.some((item) => item.title === title)) {
-      process.stdout.write(`Issue already open for ${source.name} ${current}\n`);
-      return;
-    }
+  if (existing.status !== 0) {
+    throw new Error(`failed to search existing upstream issues\n${existing.stderr}`);
+  }
+  const items = JSON.parse(existing.stdout || "[]");
+  if (items.some((item) => item.title === title)) {
+    process.stdout.write(`Issue already recorded for ${source.name} ${current}\n`);
+    return;
   }
   const body = [
     `## Summary`,
@@ -137,12 +141,7 @@ function openIssue(source, previous, current, pin) {
     encoding: "utf8",
   });
   if (created.status !== 0) {
-    const fallback = spawnSync("gh", ["issue", "create", "--title", title, "--body", body], { encoding: "utf8" });
-    if (fallback.status !== 0) {
-      throw new Error(`failed to open upstream issue for ${source.name}\n${created.stderr}\n${fallback.stderr}`);
-    }
-    process.stdout.write(fallback.stdout);
-    return;
+    throw new Error(`failed to open a labeled upstream issue for ${source.name}\n${created.stderr}`);
   }
   process.stdout.write(created.stdout);
 }

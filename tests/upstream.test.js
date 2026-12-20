@@ -43,4 +43,8 @@ test("upstream check reports a moved head without changing the pin", () => {
   assert.match(ran.stdout, /rattle: 3237c1496bb7566637d2bacf51c67d8c984d4e56 -> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/);
   const matrix = JSON.parse(fs.readFileSync(path.join(root, "compat", "matrix.json"), "utf8"));
   assert.equal(matrix.rows[0].rattle, "3237c1496bb7566637d2bacf51c67d8c984d4e56");
+  const script = fs.readFileSync(path.join(root, "scripts", "check-upstream.mjs"), "utf8");
+  assert.match(script, /--state", "all"/);
+  assert.doesNotMatch(script, /fallback/);
+  assert.match(script, /failed to open a labeled upstream issue/);
 });
