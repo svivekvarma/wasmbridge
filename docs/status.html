@@ -29,7 +29,11 @@
     const status = await (await fetch("./status.json")).json();
     document.querySelector("#summary").textContent = status.summary;
     for (const key of ["working", "partial", "unsupported"]) {
-      document.querySelector(`#${key}`).innerHTML = status[key].map((item) => `<li>${item}</li>`).join("");
+      document.querySelector(`#${key}`).replaceChildren(...status[key].map((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        return li;
+      }));
     }
     document.querySelector("#upstream").textContent = JSON.stringify(status.upstream, null, 2);
   </script>

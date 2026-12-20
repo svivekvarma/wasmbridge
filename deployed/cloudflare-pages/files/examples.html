@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Examples</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>Each example below was compiled from the Rattle source in <code>examples/</code> and called from Node. The same modules are in the playground.</p>
+    <table>
+      <thead><tr><th>Example</th><th>Call</th><th>Observed result</th></tr></thead>
+      <tbody>
+        <tr><td>add</td><td><code>add(2, 3)</code></td><td><code>5</code></td></tr>
+        <tr><td>add</td><td><code>checked_add(20, 22)</code></td><td><code>42</code></td></tr>
+        <tr><td>add</td><td><code>checked_add(800, 800)</code></td><td>Rejected by the requires check</td></tr>
+        <tr><td>point</td><td><code>manhattan({ x: 3, y: -4 })</code></td><td><code>7</code></td></tr>
+        <tr><td>point</td><td><code>translate({ x: 3, y: -4 }, 1, 2)</code></td><td><code>{ x: 4, y: -2 }</code></td></tr>
+        <tr><td>text</td><td><code>length("hello")</code></td><td><code>5n</code></td></tr>
+        <tr><td>text</td><td><code>first_byte("hello")</code></td><td><code>104</code></td></tr>
+        <tr><td>choice</td><td><code>pick(9)</code></td><td><code>{ tag: "Number", value: 9 }</code></td></tr>
+        <tr><td>choice</td><td><code>value_or({ tag: "Empty" }, 3)</code></td><td><code>3</code></td></tr>
+        <tr><td>sum</td><td><code>sum([1, 2, 3, 4])</code></td><td><code>10</code></td></tr>
+        <tr><td>greet</td><td><code>greet("Ada")</code></td><td><code>hello Ada</code></td></tr>
+        <tr><td>greet</td><td><code>numbers(4)</code></td><td><code>[0, 1, 2, 3]</code></td></tr>
+        <tr><td>bytes</td><td><code>byte_sum([1, 2, 3, 250])</code></td><td><code>256</code></td></tr>
+        <tr><td>mixed</td><td><code>mix_sum({ a: 1, b: 20, c: 3 })</code></td><td><code>24</code></td></tr>
+      </tbody>
+    </table>
+    <p>Each of those calls was also compared with <code>rattle interpret</code> on a generated driver program. The printed results matched.</p>
+    <h2>Use cases that fit this tree</h2>
+    <ul>
+      <li>Call a pure numeric Rattle function from a Node script.</li>
+      <li>Pass a short string or an array of <code>i32</code> into Rattle and read a scalar back.</li>
+      <li>Try the same calls in the browser playground without installing the compiler.</li>
+    </ul>
+    <p>These examples are not a claim that arbitrary Rattle libraries can be imported.</p>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Getting started</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>Calling a module that is already built needs Node 22 or a browser. Compiling Rattle needs x86-64 Linux with AVX2, the rattleup compiler for commit <code>3237c1496</code>, and rattle-wasm v0.1.0.</p>
+    <h2>Call a committed example</h2>
+    <pre>node examples/run-node.mjs</pre>
+    <h2>Build from Rattle source</h2>
+    <pre>export RATTLE_HOME="$HOME/.rattle/rattle-x86_64-linux"
+export RATTLE_WASM_HOME="$HOME/rattle-tools/rattle-wasm-v0.1.0-x86_64-linux"
+node packages/cli/src/cli.js build examples/add
+node packages/cli/src/cli.js call examples/add/dist/add.wasm examples/add/dist/add.interface.json add 2 3</pre>
+    <p>Published packages are 0.1.0: <code>wasm-bridge-js</code>, <code>rattle-wasmbridge</code>, <code>@wasmbridge/cli</code>, <code>@wasmbridge/runtime</code>, and <code>@wasmbridge/codegen</code>. This repository tree is 0.2.0 and is not published. Use the repository for the 0.2 calls.</p>
+    <p><code>wasmbridge compare examples/add</code> checks each exported function against <code>rattle interpret</code>.</p>
+    <h2>Project file</h2>
+    <pre>[package]
+name = "Add"
+crate = "add"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["add", "checked_add"]</pre>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

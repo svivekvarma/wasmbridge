@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Roadmap</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>The repository copy is <code>ROADMAP.md</code>. This page is the same plan.</p>
+    <h2>0.1, published packages</h2>
+    <ul>
+      <li>Named exports for chosen functions, interface JSON, TypeScript declarations, Node and browser calls for the types on the status page.</li>
+      <li>Committed examples and a playground that calls those modules.</li>
+    </ul>
+    <h2>0.2, in this branch and not published</h2>
+    <ul>
+      <li>Field offsets come from a compiler probe. The mixed example measured <code>b</code> at offset 0 and <code>a</code> at offset 4.</li>
+      <li><code>greet</code> returns a <code>String</code> and <code>numbers</code> returns a <code>Vec&lt;i32&gt;</code>.</li>
+      <li><code>byte_sum</code> accepts <code>&amp;[u8]</code>.</li>
+      <li>The runtime evaluates arithmetic, comparisons, logical operators, and field access in <code>requires</code>. This is not AnTT proof checking.</li>
+      <li><code>wasmbridge compare</code> drives <code>rattle interpret</code> for each exported example function.</li>
+    </ul>
+    <h2>0.3</h2>
+    <ul>
+      <li>Multiple crates and generic functions that the caller instantiates explicitly.</li>
+      <li>A byte allocator exported from the module, with free that matches Rattle's allocator.</li>
+      <li>Browser compilation only if a WebAssembly build of the compiler exists. None is pinned today.</li>
+    </ul>
+    <h2>Later</h2>
+    <ul>
+      <li>Track rattle-wasm or OpenRattle when a release is pinned and the examples still pass.</li>
+      <li>Publish to npm only after the owner chooses the package scope and enables trusted publishing.</li>
+    </ul>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

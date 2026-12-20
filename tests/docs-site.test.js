@@ -1,0 +1,99 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const root = path.resolve(import.meta.dirname, "..");
+
+function read(rel) {
+  return fs.readFileSync(path.join(root, rel), "utf8");
+}
+
+test("playground and examples match the committed fixtures on main", () => {
+  const playground = read("docs/playground.js");
+  const playgroundHtml = read("docs/playground.html");
+  const examplesHtml = read("docs/examples.html");
+
+  assert.match(playground, /owned: \{ crate: "owned", fn: "greet"/);
+  assert.match(playground, /bytes: \{ crate: "bytes", fn: "sum_u8"/);
+  assert.match(playground, /mixed: \{ crate: "mixed", fn: "code"/);
+  assert.doesNotMatch(playground, /crate: "greet"/);
+  assert.doesNotMatch(playground, /fn: "byte_sum"/);
+  assert.doesNotMatch(playground, /fn: "mix_sum"/);
+
+  assert.match(playgroundHtml, /value="owned"/);
+  assert.doesNotMatch(playgroundHtml, /value="greet"/);
+  assert.match(examplesHtml, /sum_u8\(\[1, 2, 3, 4\]\)/);
+  assert.match(examplesHtml, /code\(\{ a: 1, b: 2, c: 3 \}\)/);
+  assert.doesNotMatch(examplesHtml, /byte_sum/);
+  assert.doesNotMatch(examplesHtml, /mix_sum/);
+
+  for (const name of ["add", "point", "text", "choice", "sum", "owned", "bytes", "mixed"]) {
+    assert.equal(fs.existsSync(path.join(root, "examples", name, "src", "lib.rt")), true);
+    assert.equal(fs.existsSync(path.join(root, "fixtures", name, `${name}.wasm`)), true);
+  }
+  assert.equal(fs.existsSync(path.join(root, "examples", "greet")), false);
+});
+
+test("docs footers and package metadata stay on published 0.1.0", () => {
+  const pkg = JSON.parse(read("package.json"));
+  assert.equal(pkg.version, "0.1.0");
+  for (const name of fs.readdirSync(path.join(root, "docs"))) {
+    if (!name.endsWith(".html")) continue;
+    const html = read(path.join("docs", name));
+    assert.match(html, /<footer>WasmBridge 0\.1\.0<\/footer>/);
+    assert.doesNotMatch(html, /WasmBridge 0\.2\.0/);
+  }
+});
+
+test("status page inserts status.json items as text", () => {
+  const statusHtml = read("docs/status.html");
+  const status = JSON.parse(read("docs/status.json"));
+  assert.match(statusHtml, /li\.textContent = item/);
+  assert.doesNotMatch(statusHtml, /innerHTML = status\[key\]/);
+  const items = ["working", "partial", "unsupported"].flatMap((key) => status[key]);
+  assert.equal(items.some((item) => item.includes("<")), true);
+});
+
+test("docs build copies main runtime and fixtures, including owned and requires.js", () => {
+  const built = spawnSync(process.execPath, ["scripts/build-docs.mjs"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.equal(built.status, 0, built.stderr);
+  const site = path.join(root, "site");
+  assert.equal(fs.existsSync(path.join(site, "fixtures", "owned", "owned.wasm")), true);
+  assert.equal(fs.existsSync(path.join(site, "runtime", "requires.js")), true);
+  assert.equal(fs.existsSync(path.join(site, "fixtures", "greet", "greet.wasm")), false);
+  const owned = fs.readFileSync(path.join(site, "fixtures", "owned", "owned.wasm"));
+  assert.equal(owned.subarray(0, 4).toString("binary"), "\0asm");
+  const playground = fs.readFileSync(path.join(site, "playground.js"), "utf8");
+  assert.match(playground, /crate: "owned"/);
+});
+
+test("live Cloudflare snapshot is recorded and is not the docs build source", () => {
+  const snapshot = path.join(root, "deployed", "cloudflare-pages", "files");
+  const manifest = JSON.parse(read("deployed/cloudflare-pages/MANIFEST.json"));
+  assert.equal(manifest.pagesProject, "wasmbridge");
+  assert.equal(fs.existsSync(path.join(snapshot, "index.html")), true);
+  assert.equal(fs.existsSync(path.join(snapshot, "fixtures", "greet", "greet.wasm")), true);
+  assert.equal(fs.existsSync(path.join(snapshot, "fixtures", "owned", "owned.wasm")), false);
+  const greet = fs.readFileSync(path.join(snapshot, "fixtures", "greet", "greet.wasm"));
+  assert.equal(greet.subarray(0, 4).toString("binary"), "\0asm");
+  const livePlayground = fs.readFileSync(path.join(snapshot, "playground.js"), "utf8");
+  assert.match(livePlayground, /crate: "greet"/);
+  assert.match(read("docs/playground.js"), /crate: "owned"/);
+});
+
+test("docs workflow deploys main to the existing Cloudflare Pages project", () => {
+  const workflow = read(".github/workflows/pages.yml");
+  assert.match(workflow, /pages deploy site --project-name=wasmbridge --branch=main/);
+  assert.match(workflow, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.match(workflow, /secrets\.CLOUDFLARE_ACCOUNT_ID/);
+  assert.match(workflow, /github\.ref == 'refs\/heads\/main'/);
+  assert.doesNotMatch(workflow, /actions\/deploy-pages/);
+  assert.doesNotMatch(workflow, /actions\/upload-pages-artifact/);
+  assert.doesNotMatch(workflow, /pull_request/);
+  assert.doesNotMatch(workflow, /pages deploy .*--project-name=(?!wasmbridge)/);
+});

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Playground</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>This page loads a module that was compiled from Rattle and calls one exported function. It does not compile Rattle in the browser.</p>
+    <div class="card">
+      <label for="example">Example</label>
+      <select id="example">
+        <option value="add">add</option>
+        <option value="point">point</option>
+        <option value="text">text</option>
+        <option value="choice">choice</option>
+        <option value="sum">sum</option>
+        <option value="greet">greet</option>
+        <option value="bytes">bytes</option>
+        <option value="mixed">mixed</option>
+      </select>
+      <label for="function">Function</label>
+      <select id="function"></select>
+      <label for="args">Arguments, JavaScript expression list</label>
+      <textarea id="args" rows="3" cols="60"></textarea>
+      <p><button id="run" type="button">Call</button></p>
+      <div id="result" class="card">Loading…</div>
+    </div>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+  <script type="module" src="playground.js"></script>
+</body>
+</html>

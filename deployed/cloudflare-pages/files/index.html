@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>WasmBridge</h1>
+    <p class="muted">Call selected Rattle functions from TypeScript and JavaScript.</p>
+    <nav></nav>
+  </header>
+  <main>
+    <div class="card">
+      <p>WasmBridge compiles a Rattle source file with a pinned toolchain, exports the functions you name, and generates TypeScript declarations for those functions. The repository tree is preparing 0.2.0. Published npm packages are still 0.1.0. The status page lists what was actually run.</p>
+      <p><a href="playground.html">Open the playground</a> to call the committed examples in this browser. <a href="start.html">Getting started</a> shows the command line.</p>
+    </div>
+    <h2>Pipeline</h2>
+    <pre class="mermaid">
+flowchart LR
+  source[Rattle source] --> mir[rattle mir]
+  mir --> wasm[rattle-wasm v0.1.0]
+  wasm --> exports[Export chosen functions by name]
+  exports --> iface[Interface JSON]
+  iface --> glue[JavaScript glue and TypeScript declarations]
+  glue --> runtime[Runtime loader for Node and the browser]
+    </pre>
+    <p class="muted">Rattle is Anthropic's research preview. rattle-wasm is an unofficial, unverified backend. WasmBridge is not affiliated with Anthropic.</p>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  </script>
+</body>
+</html>
