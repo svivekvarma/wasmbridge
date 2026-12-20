@@ -1,0 +1,4 @@
+checked_at=2026-12-20T17:12:00Z
+rattle=3237c1496bb7566637d2bacf51c67d8c984d4e56
+rattle_wasm=eddf482896cb6552ec5566c951a60f856d181f8c
+openrattle=c8517a9a5791e2d5b31cd0b4e5c8c9bcfa983dcd

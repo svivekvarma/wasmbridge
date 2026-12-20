@@ -101,6 +101,18 @@ test("parser reads structs, enums, and contracts", () => {
   assert.deepEqual(parsed.functions[0].requires, ["a + b < 1000"]);
 });
 
+test("parser reads functions with named ensures clauses", () => {
+  const parsed = parseRattle(`
+    pub fn block_index(x: u32, y: u32, z: u32) -> usize
+        ensures inside { result < 24576 }
+        ensures exact { x < 16 }
+    { 0 }
+  `);
+  assert.equal(parsed.functions.length, 1);
+  assert.equal(parsed.functions[0].name, "block_index");
+  assert.deepEqual(parsed.functions[0].ensures, ["result < 24576", "x < 16"]);
+});
+
 test("abi inference treats a two-i32 struct as leaves", () => {
   const abi = inferAbi(
     { name: "manhattan", params: [{ name: "p", type: "Point" }], result: "i32" },

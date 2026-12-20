@@ -13,6 +13,7 @@ These instructions apply when Copilot reviews or edits this repository. Copilot 
 - Documentation and the status page match the code.
 - Compatibility with the pinned pair is preserved or explicitly revised.
 - Security and licensing are sound. The project license is Apache-2.0. Vendored rattle-wasm host files keep their notice.
+- `CHANGELOG.md` lists the features added and the issues fixed, with issue links. Every merged change and every published release updates the changelog.
 
 ## Comments
 

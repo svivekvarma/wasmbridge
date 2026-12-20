@@ -5,19 +5,26 @@ on:
     - cron: "17 6 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Record upstream heads
-        run: |
-          set -euo pipefail
-          mkdir -p compat
-          {
-            echo "checked_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "rattle=$(git ls-remote https://github.com/anthropics/rattle.git refs/heads/main | awk '{print $1}')"
-            echo "rattle_wasm=$(git ls-remote https://github.com/mikamika06/rattle-wasm.git refs/heads/main | awk '{print $1}')"
-            echo "openrattle=$(git ls-remote https://github.com/Tom-R-Main/OpenRattle.git refs/heads/main | awk '{print $1}')"
-          } | tee compat/upstream-heads.txt
-          echo "Pinned support remains the pair in compat/matrix.json. This job only records newer heads."
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Record upstream heads and open an issue when they change
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/check-upstream.mjs
+      - name: Upload the upstream head record
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-heads
+          path: compat/upstream-heads.latest.txt
+          if-no-files-found: error
