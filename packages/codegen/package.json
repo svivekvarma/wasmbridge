@@ -1,0 +1,12 @@
+{
+  "name": "@wasmbridge/codegen",
+  "version": "0.1.0",
+  "description": "Generate JavaScript glue and TypeScript declarations from a WasmBridge interface",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": ["src", "README.md"]
+}

@@ -1,0 +1,17 @@
+{
+  "wasmbridge": "0.1.0",
+  "checked": "2026-12-20",
+  "rows": [
+    {
+      "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "rattleSource": "anthropics/rattle",
+      "compiler": "mikamika06/rattleup rattle-3237c1496",
+      "rattleWasm": "v0.1.0",
+      "rattleWasmCommit": "f96a367f10e12a466566d5af5021a575fe243e32",
+      "openRattle": "not used",
+      "status": "supported",
+      "notes": "The only combination this release builds and calls. rattle-wasm v0.1.0 is unofficial and unverified."
+    }
+  ],
+  "deprecation": "A WasmBridge minor release supports one pinned Rattle commit and one pinned rattle-wasm release. When a newer pin replaces it, the previous pin stays documented for one further minor release and is then removed from the supported matrix."
+}

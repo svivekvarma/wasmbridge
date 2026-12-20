@@ -1,0 +1,49 @@
+{
+  "updated": "2026-12-20",
+  "summary": "WasmBridge 0.1.0 can compile a small set of Rattle functions with the pinned toolchain and call them from Node and the browser. It is not a complete Rattle FFI.",
+  "working": [
+    "Compile a single Rattle source file with rattleup's build of Rattle 3237c1496 and rattle-wasm v0.1.0, then export chosen functions by name.",
+    "Call exported functions from Node: i32, bool, u8, usize, &str, &[i32], a two-field i32 struct passed and returned by value, and an enum with an empty variant and a one-i32 variant.",
+    "Generate an interface JSON file, JavaScript glue, and TypeScript declarations.",
+    "Check a small set of requires clauses at the JavaScript boundary: comparisons with an integer, and a + b < integer.",
+    "Run the committed examples in the browser playground. The playground calls precompiled modules. It does not compile Rattle in the browser."
+  ],
+  "partial": [
+    "Memory layouts are inferred for the types listed above. Other structs and enums are not claimed to marshal correctly.",
+    "ensures clauses are copied into the interface and the TypeScript comments. They are not checked at run time.",
+    "requires clauses that are not one of the two supported shapes are recorded and not evaluated.",
+    "Runtime alloc grows WebAssembly memory. free resets the bump pointer and does not run Rattle destructors.",
+    "Comparison with Rattle's interpreter was done for whole programs that return from main, not for each exported function in isolation."
+  ],
+  "unsupported": [
+    "Compiling Rattle in the browser.",
+    "Generics, traits, methods, closures, and functions that return String or Vec.",
+    "Calling Rattle from a threaded module. The bridge instantiates the non-threaded module shape.",
+    "Foreign functions. rattle-wasm compiles them to traps.",
+    "Proof checking. Builds use the compiler's unproved MIR output.",
+    "npm packages. The names were unclaimed on 2026-12-20 and publishing waits for the owner."
+  ],
+  "upstream": {
+    "rattle": {
+      "repository": "https://github.com/anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "tags": [],
+      "releases": [],
+      "license": "Apache-2.0",
+      "note": "One commit, Initial release, 2026-12-17. README says research preview, not maintained, not accepting contributions. Official backends target x86-64 Linux."
+    },
+    "rattleWasm": {
+      "repository": "https://github.com/mikamika06/rattle-wasm",
+      "release": "v0.1.0",
+      "releaseCommit": "f96a367f10e12a466566d5af5021a575fe243e32",
+      "mainHeadWhenChecked": "eddf482896cb6552ec5566c951a60f856d181f8c",
+      "note": "Unofficial and unverified. v0.1.0 modules export _start, memory, and rattle_map. Threaded modules also export rattle_init and rattle_thread. Library functions are not exported by name. Foreign functions trap."
+    },
+    "openRattle": {
+      "repository": "https://github.com/Tom-R-Main/OpenRattle",
+      "headWhenChecked": "c8517a9a5791e2d5b31cd0b4e5c8c9bcfa983dcd",
+      "releases": [],
+      "note": "Community fork. WasmBridge 0.1.0 does not build against OpenRattle."
+    }
+  }
+}

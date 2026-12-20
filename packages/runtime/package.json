@@ -1,0 +1,13 @@
+{
+  "name": "@wasmbridge/runtime",
+  "version": "0.1.0",
+  "description": "Load a WasmBridge module and call its exported Rattle functions from Node or the browser",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./host": "./src/host/host.mjs"
+  },
+  "files": ["src", "README.md", "NOTICE"]
+}

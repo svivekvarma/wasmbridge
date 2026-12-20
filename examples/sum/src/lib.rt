@@ -1,0 +1,11 @@
+#![dialect(Rust)]
+
+pub fn sum(values: &[i32]) -> i32 {
+    let mut total = 0;
+    let mut i = 0;
+    while i < values.len() {
+        total += values[i];
+        i += 1;
+    }
+    total
+}

@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to npm. Leave false. Publishing waits for the owner and npm trusted publishing."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm test
+      - name: Pack packages without publishing
+        run: |
+          npm pack --workspace @wasmbridge/runtime
+          npm pack --workspace @wasmbridge/codegen
+          npm pack --workspace @wasmbridge/cli
+      - name: Publish with provenance
+        if: ${{ inputs.publish }}
+        run: |
+          echo "Refusing to publish from this workflow until the owner enables npm trusted publishing."
+          exit 1

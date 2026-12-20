@@ -1,0 +1,8 @@
+[package]
+name = "Sum"
+crate = "sum"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["sum"]

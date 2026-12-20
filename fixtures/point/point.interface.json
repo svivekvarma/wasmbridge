@@ -1,0 +1,111 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Point",
+  "crate": "point",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {
+    "Point": {
+      "kind": "struct",
+      "name": "Point",
+      "fields": [
+        {
+          "name": "x",
+          "type": "i32"
+        },
+        {
+          "name": "y",
+          "type": "i32"
+        }
+      ]
+    }
+  },
+  "functions": [
+    {
+      "name": "manhattan",
+      "params": [
+        {
+          "name": "p",
+          "type": "Point"
+        }
+      ],
+      "result": "i32",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          127,
+          127
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "leaves"
+          }
+        ]
+      }
+    },
+    {
+      "name": "translate",
+      "params": [
+        {
+          "name": "p",
+          "type": "Point"
+        },
+        {
+          "name": "dx",
+          "type": "i32"
+        },
+        {
+          "name": "dy",
+          "type": "i32"
+        }
+      ],
+      "result": "Point",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 19,
+        "params": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "results": [
+          127,
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "leaves",
+        "params": [
+          {
+            "pass": "leaves"
+          },
+          {
+            "pass": "scalar"
+          },
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  }
+}

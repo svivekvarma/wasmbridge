@@ -1,0 +1,104 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Choice",
+  "crate": "choice",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {
+    "Choice": {
+      "kind": "enum",
+      "name": "Choice",
+      "variants": [
+        {
+          "name": "Empty",
+          "fields": []
+        },
+        {
+          "name": "Number",
+          "fields": [
+            {
+              "name": "0",
+              "type": "i32"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "functions": [
+    {
+      "name": "value_or",
+      "params": [
+        {
+          "name": "choice",
+          "type": "Choice"
+        },
+        {
+          "name": "fallback",
+          "type": "i32"
+        }
+      ],
+      "result": "i32",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 17,
+        "params": [
+          127,
+          127
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "pointer"
+          },
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pick",
+      "params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "result": "Choice",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          127,
+          127
+        ],
+        "results": []
+      },
+      "abi": {
+        "returnVia": "pointer",
+        "params": [
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Text",
+  "crate": "text",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {},
+  "functions": [
+    {
+      "name": "length",
+      "params": [
+        {
+          "name": "text",
+          "type": "&str"
+        }
+      ],
+      "result": "usize",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          126,
+          126
+        ],
+        "results": [
+          126
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "slice"
+          }
+        ]
+      }
+    },
+    {
+      "name": "first_byte",
+      "params": [
+        {
+          "name": "text",
+          "type": "&str"
+        }
+      ],
+      "result": "u8",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 19,
+        "params": [
+          126,
+          126
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "slice"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  }
+}
