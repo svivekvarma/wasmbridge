@@ -7,9 +7,15 @@
   "bin": {
     "wasmbridge": "./src/cli.js"
   },
-  "files": ["src", "README.md"],
+  "files": ["src", "README.md", "LICENSE"],
   "dependencies": {
     "@wasmbridge/codegen": "0.1.0",
     "@wasmbridge/runtime": "0.1.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuskerenterpriseslimited/wasmbridge.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://wasmbridge.com"
 }

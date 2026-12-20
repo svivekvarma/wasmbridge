@@ -1,0 +1,23 @@
+{
+  "name": "wasm-bridge-js",
+  "version": "0.1.0",
+  "description": "Typed npm bridge between TypeScript/Node and Rattle-compiled WebAssembly",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "wasmbridge": "./bin.js"
+  },
+  "dependencies": {
+    "@wasmbridge/cli": "0.1.0"
+  },
+  "files": [
+    "bin.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuskerenterpriseslimited/wasmbridge.git"
+  },
+  "homepage": "https://wasmbridge.com"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rattle-wasmbridge",
+  "version": "0.1.0",
+  "description": "WasmBridge, a typed npm bridge between TypeScript/Node and Rattle-compiled WebAssembly",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "dependencies": {
+    "@wasmbridge/runtime": "0.1.0"
+  },
+  "files": ["index.js", "README.md", "LICENSE"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuskerenterpriseslimited/wasmbridge.git"
+  },
+  "homepage": "https://wasmbridge.com"
+}

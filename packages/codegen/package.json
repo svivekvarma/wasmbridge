@@ -8,5 +8,11 @@
   "exports": {
     ".": "./src/index.js"
   },
-  "files": ["src", "README.md"]
+  "files": ["src", "README.md", "LICENSE"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuskerenterpriseslimited/wasmbridge.git",
+    "directory": "packages/codegen"
+  },
+  "homepage": "https://wasmbridge.com"
 }

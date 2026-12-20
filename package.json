@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "description": "Typed bridge from TypeScript and Node to Rattle functions compiled to WebAssembly",
+  "homepage": "https://wasmbridge.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuskerenterpriseslimited/wasmbridge.git"
+  },
   "license": "Apache-2.0",
   "type": "module",
   "workspaces": ["packages/*"],
