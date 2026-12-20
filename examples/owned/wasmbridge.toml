@@ -1,0 +1,8 @@
+[package]
+name = "Owned"
+crate = "owned"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["greet", "numbers", "echo"]

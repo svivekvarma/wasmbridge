@@ -1,0 +1,19 @@
+#![dialect(Rust)]
+
+pub fn greet(name: &str) -> String {
+    let mut out = String::from("hello, ");
+    out.push_str(name);
+    out
+}
+
+pub fn numbers() -> Vec<i32> {
+    let mut values = Vec::new();
+    values.push(1);
+    values.push(2);
+    values.push(3);
+    values
+}
+
+pub fn echo(text: String) -> String {
+    text
+}

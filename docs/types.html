@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Binding scenarios</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>rattle-wasm keeps Rattle's x86-64 layouts. Pointers and <code>usize</code> are 64-bit. WasmBridge looks at the compiled signature and chooses a calling convention.</p>
+    <table>
+      <thead><tr><th>Rattle type</th><th>JavaScript</th><th>How it is passed</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>i32</code>, <code>u8</code>, <code>bool</code></td><td><code>number</code> or <code>boolean</code></td><td>One wasm <code>i32</code></td><td class="good">Called in the examples</td></tr>
+        <tr><td><code>usize</code></td><td><code>bigint</code></td><td>One wasm <code>i64</code></td><td class="good">Returned by <code>length</code></td></tr>
+        <tr><td><code>&amp;str</code></td><td><code>string</code></td><td>Pointer and length, both <code>i64</code></td><td class="good">Called in the text example</td></tr>
+        <tr><td><code>&amp;[i32]</code></td><td><code>number[]</code></td><td>Pointer and length</td><td class="good">Called in the sum example</td></tr>
+        <tr><td><code>&amp;[u8]</code>, <code>&amp;[u16]</code>, <code>&amp;[i64]</code></td><td>Array of numbers or bigints</td><td>Pointer and length</td><td class="good">Called in the bytes example</td></tr>
+        <tr><td>Struct of two <code>i32</code> fields</td><td>Object</td><td>Two <code>i32</code> leaves, including the return of <code>translate</code></td><td class="good">Called in the point example</td></tr>
+        <tr><td><code>Mixed { a: u8, b: i32, c: u8 }</code></td><td>Object</td><td>Leaves in declaration order. Memory offsets come from compiler probes: <code>b</code> at 0, <code>a</code> at 4, <code>c</code> at 5</td><td class="good">Called in the mixed example</td></tr>
+        <tr><td>Enum with <code>Empty</code> and <code>Number(i32)</code></td><td><code>{ tag, value }</code></td><td>Pointer to memory. Tag is <code>i32</code> at offset 0, payload at offset 4</td><td class="good">Called in the choice example</td></tr>
+        <tr><td><code>String</code></td><td><code>string</code></td><td>Returned as pointer, capacity, and length</td><td class="good">Returned by <code>greet</code></td></tr>
+        <tr><td><code>Vec&lt;i32&gt;</code></td><td><code>number[]</code></td><td>Returned as pointer, capacity, and length</td><td class="good">Returned by <code>numbers</code></td></tr>
+        <tr><td>Other generics, traits</td><td>—</td><td>—</td><td class="bad">Not supported</td></tr>
+      </tbody>
+    </table>
+    <h2>Contracts</h2>
+    <p><code>requires</code> text is copied from the source. The runtime evaluates comparisons, arithmetic, field access, <code>len()</code>, and <code>&amp;&amp;</code> / <code>||</code> combinations. Clauses it cannot parse are recorded and skipped. Full AnTT evaluation is out of scope. <code>ensures</code> is recorded and not checked.</p>
+  </main>
+  <footer>WasmBridge 0.1.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

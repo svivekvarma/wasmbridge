@@ -1,0 +1,19 @@
+name: Documentation
+description: Report a documentation or status-page error
+title: "[docs] "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: page
+    attributes:
+      label: Page or file
+      description: Which document is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction
+      description: What should it say, and what did you observe?
+    validations:
+      required: true

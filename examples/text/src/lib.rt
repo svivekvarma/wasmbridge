@@ -1,0 +1,9 @@
+#![dialect(Rust)]
+
+pub fn length(text: &str) -> usize {
+    text.len()
+}
+
+pub fn first_byte(text: &str) -> u8 {
+    if text.is_empty() { 0 } else { text.as_bytes()[0] }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "Bytes"
+crate = "bytes"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["sum_u8", "sum_i64", "first_u16"]

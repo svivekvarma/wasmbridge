@@ -1,0 +1,23 @@
+name: Upstream compatibility
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record upstream heads
+        run: |
+          set -euo pipefail
+          mkdir -p compat
+          {
+            echo "checked_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "rattle=$(git ls-remote https://github.com/anthropics/rattle.git refs/heads/main | awk '{print $1}')"
+            echo "rattle_wasm=$(git ls-remote https://github.com/mikamika06/rattle-wasm.git refs/heads/main | awk '{print $1}')"
+            echo "openrattle=$(git ls-remote https://github.com/Tom-R-Main/OpenRattle.git refs/heads/main | awk '{print $1}')"
+          } | tee compat/upstream-heads.txt
+          echo "Pinned support remains the pair in compat/matrix.json. This job only records newer heads."

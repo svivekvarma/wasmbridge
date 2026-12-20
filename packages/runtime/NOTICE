@@ -1,0 +1,4 @@
+The files in src/host/ are copied from the unofficial rattle-wasm v0.1.0 release
+(https://github.com/mikamika06/rattle-wasm), Apache-2.0. They are the JavaScript
+host that supplies the imports a rattle-wasm module expects. WasmBridge did not
+write that host. See NOTICE in the repository root.

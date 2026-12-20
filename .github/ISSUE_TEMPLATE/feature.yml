@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a change that fits the roadmap
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What should WasmBridge do that it does not do today?
+    validations:
+      required: true
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Roadmap milestone
+      options:
+        - 0.2 layouts and returns
+        - 0.3 crates and allocation
+        - Later
+    validations:
+      required: true
+  - type: textarea
+    id: upstream
+    attributes:
+      label: Upstream impact
+      description: Note any relevant change in anthropics/rattle, mikamika06/rattle-wasm, or Tom-R-Main/OpenRattle.
+    validations:
+      required: false

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install workspace packages
+        run: npm ci
+      - name: Test fixtures and unit tests
+        run: npm test
+      - name: Build the docs site
+        run: npm run build:docs
+      - name: Call the committed examples
+        run: node examples/run-node.mjs

@@ -1,0 +1,11 @@
+#![dialect(Rust)]
+
+pub fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+pub fn checked_add(a: i32, b: i32) -> i32
+    requires { a + b < 1000 }
+{
+    a + b
+}

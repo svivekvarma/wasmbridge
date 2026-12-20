@@ -1,0 +1,134 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Choice",
+  "crate": "choice",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {
+    "Choice": {
+      "kind": "enum",
+      "name": "Choice",
+      "variants": [
+        {
+          "name": "Empty",
+          "fields": []
+        },
+        {
+          "name": "Number",
+          "fields": [
+            {
+              "name": "0",
+              "type": "i32"
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "source": "compiler",
+        "size": 8,
+        "align": 4,
+        "tagOffset": 0,
+        "payloadOffset": 4,
+        "variants": [
+          {
+            "name": "Empty",
+            "fields": []
+          },
+          {
+            "name": "Number",
+            "fields": [
+              {
+                "name": "0",
+                "offset": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "value_or",
+      "params": [
+        {
+          "name": "choice",
+          "type": "Choice"
+        },
+        {
+          "name": "fallback",
+          "type": "i32"
+        }
+      ],
+      "result": "i32",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 17,
+        "params": [
+          127,
+          127
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "pointer"
+          },
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pick",
+      "params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "result": "Choice",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          127,
+          127
+        ],
+        "results": []
+      },
+      "abi": {
+        "returnVia": "pointer",
+        "params": [
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  },
+  "layouts": {
+    "source": "compiler",
+    "probes": {
+      "wasmbridge_size_Choice": 8,
+      "wasmbridge_align_Choice": 4,
+      "wasmbridge_eoff_Choice_Number_0": 4
+    }
+  }
+}

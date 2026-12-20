@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Roadmap</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>The repository copy is <code>ROADMAP.md</code>. This page is the same plan.</p>
+    <h2>0.1, this release</h2>
+    <ul>
+      <li>Named exports for chosen functions, interface JSON, TypeScript declarations, Node and browser calls for the types on the status page.</li>
+      <li>Committed examples and a playground that calls those modules.</li>
+    </ul>
+    <h2>0.2</h2>
+    <ul>
+      <li>Read layouts from the compiler instead of the observed rules for the example types.</li>
+      <li>Return <code>String</code> and <code>Vec</code> by reading their memory layout.</li>
+      <li>Evaluate a larger subset of <code>requires</code>, still without claiming AnTT proof checking.</li>
+      <li>Compare each exported function with <code>rattle interpret</code> on a generated driver program.</li>
+    </ul>
+    <h2>0.3</h2>
+    <ul>
+      <li>Multiple crates and generic functions that the caller instantiates explicitly.</li>
+      <li>A byte allocator exported from the module, with free that matches Rattle's allocator.</li>
+      <li>Browser compilation only if a WebAssembly build of the compiler exists. None is pinned today.</li>
+    </ul>
+    <h2>Later</h2>
+    <ul>
+      <li>Track rattle-wasm or OpenRattle when a release is pinned and the examples still pass.</li>
+      <li>npm packages 0.1.0 are published. Later versions wait for the owner.</li>
+    </ul>
+  </main>
+  <footer>WasmBridge 0.1.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

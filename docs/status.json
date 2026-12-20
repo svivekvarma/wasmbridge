@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-20",
+  "summary": "WasmBridge 0.1.0 is published on npm. The repository branch also contains the 0.2 layouts-and-returns work: compiler field offsets, returned String and Vec, slices other than i32, comparison with rattle interpret, and a larger requires subset. It is not a complete Rattle FFI.",
+  "working": [
+    "Compile a single Rattle source file with rattleup's build of Rattle 3237c1496 and rattle-wasm v0.1.0, then export chosen functions by name.",
+    "Ask the pinned compiler for struct and enum size, alignment, and field offsets, and record those offsets in the interface.",
+    "Call exported functions from Node: i32, bool, u8, usize, i64, &str, &[i32], &[u8], &[u16], &[i64], a two-field i32 struct, a reordered Mixed struct, an enum with an empty variant and a one-i32 variant, returned String, and returned Vec<i32>.",
+    "Generate an interface JSON file, JavaScript glue, and TypeScript declarations.",
+    "Check requires clauses at the JavaScript boundary: comparisons, arithmetic, field access, len(), and && / || combinations. Full AnTT evaluation is out of scope.",
+    "Drive rattle interpret with a generated program for an exported function and compare the printed result with the bridge call.",
+    "Run the committed examples in the browser playground. The playground calls precompiled modules. It does not compile Rattle in the browser.",
+    "Published npm packages at 0.1.0: wasm-bridge-js, rattle-wasmbridge, @wasmbridge/cli, @wasmbridge/runtime, and @wasmbridge/codegen."
+  ],
+  "partial": [
+    "Memory layouts for user structs and enums come from compiler probes. Nested library types beyond String and Vec are not claimed.",
+    "ensures clauses are copied into the interface and the TypeScript comments. They are not checked at run time.",
+    "requires clauses that the JavaScript evaluator cannot parse are recorded and not evaluated.",
+    "Runtime alloc grows WebAssembly memory. free resets the bump pointer and does not run Rattle destructors.",
+    "Returned String and Vec values are copied out of module memory. The bridge does not free the original Rattle allocation."
+  ],
+  "unsupported": [
+    "Compiling Rattle in the browser.",
+    "Generics other than the Vec<T> instances used by an exported function, traits, methods, and closures.",
+    "Calling Rattle from a threaded module. The bridge instantiates the non-threaded module shape.",
+    "Foreign functions. rattle-wasm compiles them to traps.",
+    "Proof checking. Builds use the compiler's unproved MIR output."
+  ],
+  "upstream": {
+    "rattle": {
+      "repository": "https://github.com/anthropics/rattle",
+      "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "tags": [],
+      "releases": [],
+      "license": "Apache-2.0",
+      "note": "One commit, Initial release, 2026-12-17. README says research preview, not maintained, not accepting contributions. Official backends target x86-64 Linux."
+    },
+    "rattleWasm": {
+      "repository": "https://github.com/mikamika06/rattle-wasm",
+      "release": "v0.1.0",
+      "releaseCommit": "f96a367f10e12a466566d5af5021a575fe243e32",
+      "mainHeadWhenChecked": "eddf482896cb6552ec5566c951a60f856d181f8c",
+      "note": "Unofficial and unverified. v0.1.0 modules export _start, memory, and rattle_map. Threaded modules also export rattle_init and rattle_thread. Library functions are not exported by name. Foreign functions trap."
+    },
+    "openRattle": {
+      "repository": "https://github.com/Tom-R-Main/OpenRattle",
+      "headWhenChecked": "c8517a9a5791e2d5b31cd0b4e5c8c9bcfa983dcd",
+      "releases": [],
+      "note": "Community fork. WasmBridge does not build against OpenRattle."
+    }
+  }
+}

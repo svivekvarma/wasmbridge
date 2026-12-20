@@ -1,0 +1,17 @@
+#![dialect(Rust)]
+
+pub enum Choice {
+    Empty,
+    Number(i32),
+}
+
+pub fn value_or(choice: Choice, fallback: i32) -> i32 {
+    match choice {
+        Choice::Empty => fallback,
+        Choice::Number(n) => n,
+    }
+}
+
+pub fn pick(n: i32) -> Choice {
+    if n == 0 { Choice::Empty } else { Choice::Number(n) }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@wasmbridge/cli",
+  "version": "0.1.0",
+  "description": "Compile Rattle sources into a WasmBridge module, interface, and TypeScript bindings",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "wasmbridge": "./src/cli.js"
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "dependencies": {
+    "@wasmbridge/codegen": "0.1.0",
+    "@wasmbridge/runtime": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuskerenterpriseslimited/wasmbridge.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://wasmbridge.com"
+}

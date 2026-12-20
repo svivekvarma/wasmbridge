@@ -1,0 +1,25 @@
+#![dialect(Rust)]
+
+pub fn sum_u8(bytes: &[u8]) -> u32 {
+    let mut total = 0u32;
+    let mut i = 0;
+    while i < bytes.len() {
+        total += bytes[i] as u32;
+        i += 1;
+    }
+    total
+}
+
+pub fn sum_i64(values: &[i64]) -> i64 {
+    let mut total = 0i64;
+    let mut i = 0;
+    while i < values.len() {
+        total += values[i];
+        i += 1;
+    }
+    total
+}
+
+pub fn first_u16(values: &[u16]) -> u16 {
+    if values.is_empty() { 0 } else { values[0] }
+}
