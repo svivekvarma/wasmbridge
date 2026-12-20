@@ -116,6 +116,7 @@ function toWasmScalar(type, value) {
 function fromWasmScalar(type, value) {
   if (type === "bool") return Boolean(value);
   if (type === "usize" || type === "u64" || type === "i64" || type === "isize") return BigInt(value);
+  if (type === "u8" || type === "u16" || type === "u32") return value >>> 0;
   return value;
 }
 
@@ -163,9 +164,9 @@ function writeSlice(type, value, arena, types) {
   if (inner.startsWith("[") && inner.endsWith("]")) {
     const element = inner.slice(1, -1);
     const layout = layoutOf(element, types);
-    const items = Array.from(value);
+    const items = sliceItems(value);
     const pointer = arena.alloc(layout.size * items.length || 1, layout.align);
-    items.forEach((item, index) => writeAt(element, item, pointer + index * layout.size, arena, types));
+    writeSliceItems(element, items, pointer, arena, types, layout);
     return { pointer, length: items.length };
   }
   throw new Error(`unsupported slice type ${type}`);
@@ -181,10 +182,92 @@ function writeOwned(type, value, arena, types) {
   const element = vecElement(type);
   if (!element) throw new Error(`unsupported owned type ${type}`);
   const layout = layoutOf(element, types);
-  const items = Array.from(value);
+  const items = sliceItems(value);
   const pointer = arena.alloc(layout.size * items.length || 1, layout.align);
-  items.forEach((item, index) => writeAt(element, item, pointer + index * layout.size, arena, types));
+  writeSliceItems(element, items, pointer, arena, types, layout);
   return { pointer, capacity: items.length, length: items.length };
+}
+
+function sliceItems(value) {
+  if (Array.isArray(value) || ArrayBuffer.isView(value)) return value;
+  return Array.from(value);
+}
+
+function writeSliceItems(element, items, pointer, arena, types, layout) {
+  if (layout.kind === "scalar" && writeScalarSlice(layout.name, items, pointer, arena)) return;
+  for (let index = 0; index < items.length; index += 1) {
+    writeAt(element, items[index], pointer + index * layout.size, arena, types);
+  }
+}
+
+function writeScalarSlice(type, items, pointer, arena) {
+  const length = items.length;
+  if (type === "u8" || type === "bool") {
+    const bytes = arena.bytes();
+    if (type === "u8" && items instanceof Uint8Array) {
+      bytes.set(items, pointer);
+      return true;
+    }
+    for (let index = 0; index < length; index += 1) {
+      bytes[pointer + index] = type === "bool" ? (items[index] ? 1 : 0) : Number(items[index]);
+    }
+    return true;
+  }
+  if (type === "i8") {
+    const bytes = arena.bytes();
+    for (let index = 0; index < length; index += 1) bytes[pointer + index] = Number(items[index]);
+    return true;
+  }
+  const view = arena.view();
+  if (type === "i16") {
+    for (let index = 0; index < length; index += 1) view.setInt16(pointer + index * 2, Number(items[index]), true);
+    return true;
+  }
+  if (type === "u16") {
+    if (items instanceof Uint16Array && isLittleEndian()) {
+      arena.bytes().set(new Uint8Array(items.buffer, items.byteOffset, items.byteLength), pointer);
+      return true;
+    }
+    for (let index = 0; index < length; index += 1) view.setUint16(pointer + index * 2, Number(items[index]), true);
+    return true;
+  }
+  if (type === "i32") {
+    if (items instanceof Int32Array && isLittleEndian()) {
+      arena.bytes().set(new Uint8Array(items.buffer, items.byteOffset, items.byteLength), pointer);
+      return true;
+    }
+    for (let index = 0; index < length; index += 1) view.setInt32(pointer + index * 4, Number(items[index]), true);
+    return true;
+  }
+  if (type === "u32") {
+    if (items instanceof Uint32Array && isLittleEndian()) {
+      arena.bytes().set(new Uint8Array(items.buffer, items.byteOffset, items.byteLength), pointer);
+      return true;
+    }
+    for (let index = 0; index < length; index += 1) view.setUint32(pointer + index * 4, Number(items[index]), true);
+    return true;
+  }
+  if (type === "f32") {
+    for (let index = 0; index < length; index += 1) view.setFloat32(pointer + index * 4, Number(items[index]), true);
+    return true;
+  }
+  if (type === "f64") {
+    for (let index = 0; index < length; index += 1) view.setFloat64(pointer + index * 8, Number(items[index]), true);
+    return true;
+  }
+  if (type === "i64" || type === "isize") {
+    for (let index = 0; index < length; index += 1) view.setBigInt64(pointer + index * 8, BigInt(items[index]), true);
+    return true;
+  }
+  if (type === "u64" || type === "usize") {
+    for (let index = 0; index < length; index += 1) view.setBigUint64(pointer + index * 8, BigInt(items[index]), true);
+    return true;
+  }
+  return false;
+}
+
+function isLittleEndian() {
+  return new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
 }
 
 function readOwnedLeaves(type, leaves, arena, types) {

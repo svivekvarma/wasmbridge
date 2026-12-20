@@ -3,7 +3,9 @@ Copyright 2026 WasmBridge contributors
 
 This product includes the JavaScript host from rattle-wasm v0.1.0
 (https://github.com/mikamika06/rattle-wasm), copied into
-packages/runtime/src/host/. rattle-wasm is Apache-2.0 and unofficial.
+packages/runtime/src/host/. The Cloudflare Pages snapshot in
+deployed/cloudflare-pages/files/runtime/host/ keeps a second copy of
+that host. rattle-wasm is Apache-2.0 and unofficial.
 
 Rattle is Copyright 2026 Anthropic PBC and licensed under Apache-2.0.
 WasmBridge does not redistribute the Rattle compiler.

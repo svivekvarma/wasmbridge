@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-20T17:10:35.983Z",
+  "measuredAt": "2026-12-20T17:26:51.909Z",
   "machine": {
     "platform": "Linux 6.12.120+",
     "arch": "x64",
@@ -27,48 +27,48 @@
       "title": "Adler-32 of a 1 MiB buffer",
       "input": "1,048,576 bytes, values i & 255",
       "result": 1185183625,
-      "wasmbridgeMedianMs": 223.00699299999997,
-      "javascriptMedianMs": 3.8457259999995586,
-      "directMedianMs": 4.623766999999134,
-      "wasmbridgeMinMs": 213.7217380000002,
-      "javascriptMinMs": 3.837539999999535,
-      "directMinMs": 4.59626500000013
+      "wasmbridgeMedianMs": 5.065532000000019,
+      "javascriptMedianMs": 3.845489999999984,
+      "directMedianMs": 4.618095000000039,
+      "wasmbridgeMinMs": 4.992302999999993,
+      "javascriptMinMs": 3.836928999999998,
+      "directMinMs": 4.6045199999999795
     },
     {
       "id": "book",
       "title": "Buy-side book walk over 4,096 levels",
       "input": "4,096 prices and quantities, requested 80,000,000 ticks",
       "result": "100000799",
-      "wasmbridgeMedianMs": 1.8162120000006325,
-      "javascriptMedianMs": 0.11235099999976228,
-      "directMedianMs": 0.19904099999985192,
-      "wasmbridgeMinMs": 1.7619050000002972,
-      "javascriptMinMs": 0.025654000000031374,
-      "directMinMs": 0.1756439999999202
+      "wasmbridgeMedianMs": 0.25308400000005804,
+      "javascriptMedianMs": 0.10752899999999954,
+      "directMedianMs": 0.17314199999998436,
+      "wasmbridgeMinMs": 0.19444499999997333,
+      "javascriptMinMs": 0.028845999999930427,
+      "directMinMs": 0.16240799999991395
     },
     {
       "id": "voxel",
       "title": "Voxel height-field march, 16,384 rays",
       "input": "128 by 128 heights, 16,384 rays, 64 downward steps",
       "result": 16384,
-      "wasmbridgeMedianMs": 3.398329000000558,
-      "javascriptMedianMs": 0.49312099999951897,
-      "directMedianMs": 0.6373729999995703,
-      "wasmbridgeMinMs": 3.3140769999999975,
-      "javascriptMinMs": 0.4825190000001385,
-      "directMinMs": 0.6250820000004751
+      "wasmbridgeMedianMs": 0.6061210000000301,
+      "javascriptMedianMs": 0.4869650000000547,
+      "directMedianMs": 0.6468200000000479,
+      "wasmbridgeMinMs": 0.5805769999999484,
+      "javascriptMinMs": 0.47667699999999513,
+      "directMinMs": 0.6404190000000654
     },
     {
       "id": "matvec",
       "title": "Integer matrix-vector checksum, 128 by 128",
       "input": "128 by 128 matrix and length-128 vector of small integers",
       "result": 12,
-      "wasmbridgeMedianMs": 2.9933329999994385,
-      "javascriptMedianMs": 0.021220999999968626,
-      "directMedianMs": 0.2208920000002763,
-      "wasmbridgeMinMs": 2.942434999999932,
-      "javascriptMinMs": 0.021140000000741566,
-      "directMinMs": 0.21690399999988585
+      "wasmbridgeMedianMs": 0.1581539999999677,
+      "javascriptMedianMs": 0.021219000000087362,
+      "directMedianMs": 0.2120670000000473,
+      "wasmbridgeMinMs": 0.15558199999998124,
+      "javascriptMinMs": 0.021140999999943233,
+      "directMinMs": 0.20501500000000306
     }
   ]
 }

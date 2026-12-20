@@ -95,7 +95,7 @@ These calls were compiled from the Rattle sources in `examples/` and run from No
 
 The same small modules run in the [playground](https://wasmbridge.com/playground).
 
-The original workload examples and the measured comparison are on the [Workloads](https://wasmbridge.com/workloads) page. Those measurements are published as recorded. The measured calls were not faster than JavaScript. The measured benefit is the typed caller: 5 lines for Adler-32, against 13 lines for the hand-written WebAssembly path.
+The original workload examples and the measured comparison are on the [Workloads](https://wasmbridge.com/workloads) page. Those measurements are published as recorded. No measured case was faster than JavaScript. Repeat the size and repeat stress test with `node examples/stress-workloads.mjs`. The demonstrated benefit is the typed caller: 5 lines for Adler-32, against 13 lines for the hand-written WebAssembly path.
 
 ## Architecture
 
@@ -121,6 +121,7 @@ Call a committed module:
 npm test
 node examples/run-node.mjs
 node examples/run-workloads.mjs
+node examples/stress-workloads.mjs
 ```
 
 Compile from source. This step needs x86-64 Linux with AVX2, [rattleup](https://github.com/mikamika06/rattleup) for Rattle commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`, and [rattle-wasm v0.1.0](https://github.com/mikamika06/rattle-wasm/releases/tag/v0.1.0):

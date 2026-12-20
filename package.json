@@ -18,6 +18,7 @@
     "build:fixtures": "node scripts/build-fixtures.mjs",
     "example": "node examples/run-node.mjs",
     "example:workloads": "node examples/run-workloads.mjs",
-    "bench:workloads": "node examples/bench-workloads.mjs"
+    "bench:workloads": "node examples/bench-workloads.mjs",
+    "stress:workloads": "node examples/stress-workloads.mjs"
   }
 }

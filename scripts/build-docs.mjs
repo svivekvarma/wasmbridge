@@ -6,7 +6,7 @@ const site = path.join(root, "site");
 fs.rmSync(site, { recursive: true, force: true });
 fs.mkdirSync(site, { recursive: true });
 
-const pages = fs.readdirSync(path.join(root, "docs")).filter((name) => /\.(html|css|js|json|svg)$/.test(name));
+const pages = fs.readdirSync(path.join(root, "docs")).filter((name) => /\.(html|css|js|json|svg)$/.test(name) || name === "_headers");
 for (const name of pages) fs.copyFileSync(path.join(root, "docs", name), path.join(site, name));
 
 copyDir(path.join(root, "packages", "runtime", "src"), path.join(site, "runtime"));
