@@ -1,0 +1,8 @@
+[package]
+name = "Adler"
+crate = "adler"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["adler32"]

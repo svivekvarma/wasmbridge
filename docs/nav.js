@@ -2,6 +2,7 @@ const links = [
   ["index.html", "Home"],
   ["start.html", "Getting started"],
   ["examples.html", "Examples"],
+  ["workloads.html", "Workloads"],
   ["types.html", "Types"],
   ["playground.html", "Playground"],
   ["compatibility.html", "Compatibility"],

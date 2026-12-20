@@ -1,0 +1,8 @@
+[package]
+name = "Voxel"
+crate = "voxel"
+source = "src/lib.rt"
+out = "dist"
+
+[exports]
+functions = ["march_hits"]

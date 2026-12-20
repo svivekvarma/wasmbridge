@@ -4,7 +4,8 @@
   "working": [
     "Compile a single Rattle source file with rattleup's build of Rattle 3237c1496 and rattle-wasm v0.1.0, then export chosen functions by name.",
     "Ask the pinned compiler for struct and enum size, alignment, and field offsets, and record those offsets in the interface.",
-    "Call exported functions from Node: i32, bool, u8, usize, i64, &str, &[i32], &[u8], &[u16], &[i64], a two-field i32 struct, a reordered Mixed struct, an enum with an empty variant and a one-i32 variant, returned String, and returned Vec<i32>.",
+    "Call exported functions from Node: i32, bool, u8, u32, usize, i64, u64, &str, &[i32], &[u8], &[u16], &[i64], a two-field i32 struct, a reordered Mixed struct, an enum with an empty variant and a one-i32 variant, returned String, and returned Vec<i32>.",
+    "Call the committed workload modules from Node: book walk, Adler-32, voxel march, integer matrix-vector checksum, rattle-finance pricing kernels, and rattle-orderbook take_quantity.",
     "Generate an interface JSON file, JavaScript glue, and TypeScript declarations.",
     "Check requires clauses at the JavaScript boundary: comparisons, arithmetic, field access, len(), and && / || combinations. Full AnTT evaluation is out of scope.",
     "Drive rattle interpret with a generated program for an exported function and compare the printed result with the bridge call.",

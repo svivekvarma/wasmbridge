@@ -1,0 +1,79 @@
+{
+  "wasmbridge": "0.1.0",
+  "moduleName": "Voxel",
+  "crate": "voxel",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {},
+  "functions": [
+    {
+      "name": "march_hits",
+      "params": [
+        {
+          "name": "heights",
+          "type": "&[i32]"
+        },
+        {
+          "name": "width",
+          "type": "i32"
+        },
+        {
+          "name": "depth",
+          "type": "i32"
+        },
+        {
+          "name": "rays",
+          "type": "i32"
+        }
+      ],
+      "result": "i32",
+      "requires": [
+        "width > 0 && depth > 0 && rays > 0"
+      ],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          126,
+          126,
+          127,
+          127,
+          127
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "slice"
+          },
+          {
+            "pass": "scalar"
+          },
+          {
+            "pass": "scalar"
+          },
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  },
+  "layouts": {
+    "source": "compiler",
+    "probes": {}
+  }
+}

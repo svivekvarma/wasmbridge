@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workloads · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Real-world workloads</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>These examples show where a TypeScript or JavaScript program can call a Rattle function through WasmBridge. WasmBridge generates typed glue and declarations. The measurements below do not show that the bridge makes the compiled computation faster.</p>
+    <p>Run the committed modules with <code>node examples/run-workloads.mjs</code>. Repeat the timed comparison with <code>node examples/bench-workloads.mjs</code>.</p>
+
+    <h2>How a caller uses the bridge</h2>
+    <pre>import { loadBridge } from "@wasmbridge/runtime";
+import { bindAdler } from "./adler.js";
+
+const bridge = await loadBridge({ wasm: "adler.wasm", interface: "adler.interface.json" });
+const adler = bindAdler(bridge);
+const checksum = adler.adler32(bytes);</pre>
+    <p>The generated declaration for that call is <code>adler32(bytes: number[]): number</code>. A hand-written caller has to compile the module, provide the rattle-wasm host, grow memory, write the slice, and pass a pointer and length. On this page that hand-written caller is 13 non-empty lines. The WasmBridge caller is 5.</p>
+
+    <h2>Trading: static book walk</h2>
+    <div class="card">
+      <p><strong>Problem.</strong> A Node service that estimates a market-order fill walks one side of a book of integer prices and quantities and returns the volume-weighted average price.</p>
+      <p><strong>Call.</strong> <code>walk_buy(prices, quantities, requested)</code> and <code>filled_buy(...)</code> take <code>bigint[]</code> and a <code>bigint</code>. The generated TypeScript declaration names those types. <code>walk_buy([100n, 101n], [2n, 2n], 3n)</code> returned <code>100n</code>. <code>filled_buy</code> returned <code>3n</code>.</p>
+      <p><strong>Why WasmBridge fits.</strong> The walk is a pure function of slices and a scalar, which the current bridge can marshal. The caller stays in JavaScript and receives a typed result. The requires check rejects a length mismatch before the module runs.</p>
+      <p><strong>What the candidate crate does.</strong> <a href="https://github.com/dalangdalang934/rattle-orderbook">rattle-orderbook</a> is MIT-licensed. Its library is split across <code>lib.rt</code>, <code>engine.rt</code>, and <code>pricing.rt</code>, and <code>simulate</code> returns a <code>Result</code>. WasmBridge compiles one source file. A build of the unmodified <code>lib.rt</code> failed because <code>simulate</code> is not in that file. The kernel <code>take_quantity</code> from the copied <code>pricing.rt</code> did compile and returned <code>3n</code> for <code>take_quantity(3n, 5n)</code>. <code>distance</code> uses <code>u128</code>, which the bridge does not marshal. The runnable book walk in <code>examples/book</code> is original WasmBridge code, not a copy of that crate.</p>
+    </div>
+
+    <h2>Heavy data: Adler-32</h2>
+    <div class="card">
+      <p><strong>Problem.</strong> A program that stores or forwards a byte buffer often needs a checksum. Adler-32 is the checksum zlib writes in its trailer.</p>
+      <p><strong>Call.</strong> <code>adler32(bytes)</code> takes a byte array and returns a number. <code>adler32</code> of <code>Wikipedia</code> returned <code>0x11e60398</code>.</p>
+      <p><strong>Why WasmBridge fits.</strong> The function is one exported checksum over <code>&amp;[u8]</code>. The caller writes <code>adler.adler32(bytes)</code> and does not pack the buffer into WebAssembly memory by hand.</p>
+      <p><strong>What the candidate crate does.</strong> Anthropic’s <a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib">zlib example</a> is Apache-2.0 and is split across many crates, including <code>codec</code>, <code>bytes</code>, and <code>checksum</code>. Compiling <code>zip/src/lib.rt</code> with the current bridge failed because those crate names are not in scope. Compiling a crate that depends on another local crate is a 0.3 roadmap item. The Adler-32 module is original WasmBridge code. It is not that zlib implementation. The upstream README’s decompression comparison with libdeflate is an outside result and was not measured here.</p>
+    </div>
+
+    <h2>Game: voxel height-field march</h2>
+    <div class="card">
+      <p><strong>Problem.</strong> A frame-like kernel walks rays down a height field and counts hits. A game loop could call that kernel once per frame from JavaScript.</p>
+      <p><strong>Call.</strong> <code>march_hits(heights, width, depth, rays)</code> takes a <code>number[]</code> and three numbers. <code>march_hits([10, 20, 30, 40], 2, 2, 4)</code> returned <code>4</code>.</p>
+      <p><strong>Why WasmBridge fits.</strong> The kernel is one function over an <code>i32</code> slice. The generated declaration is the call a TypeScript file can import. The current bridge does not host a threaded game module.</p>
+      <p><strong>What the candidate game does.</strong> <a href="https://github.com/mikamika06/lanternwold">Lanternwold</a> is Apache-2.0, about 6,500 lines in four crates, and uses methods, threads, and a terminal or canvas host. The browser build is a threaded module. WasmBridge does not call Rattle from a threaded module, and it does not export methods. The published <code>lanternwold.wasm</code> is that game, not a library of named functions. The one-file <code>cellindex</code> helper compiled with the pinned toolchain, and a hand-added export returned <code>4706n</code> for <code>block_index(1, 2, 3)</code>. <code>wasmbridge build</code> did not select that function, because the source parser does not read a named <code>ensures</code> clause. The runnable march in <code>examples/voxel</code> is original WasmBridge code. Lanternwold’s native frame times, and rattle-wasm’s note that the WebAssembly game renders a frame on one thread 1.5 to 1.6 times slower than upstream optimized x86-64 code, are outside results. They were not measured as WasmBridge timings.</p>
+    </div>
+
+    <h2>Numerical kernel, not a language model</h2>
+    <div class="card">
+      <p><strong>Problem.</strong> An integer matrix-vector product is the kind of dense arithmetic a JavaScript program may want to hand to compiled code. This example returns a checksum of that product.</p>
+      <p><strong>Call.</strong> <code>matvec_checksum(matrix, vector, rows, cols)</code>. The 2 by 2 call with matrix <code>[1, 2, 3, 4]</code> and vector <code>[5, 6]</code> returned <code>56</code>.</p>
+      <p><strong>Why WasmBridge fits.</strong> The kernel is one exported function over two <code>i32</code> slices. The typed call is the whole JavaScript surface.</p>
+      <p><strong>Language-model inference.</strong> No Rattle language-model inference code was found in Anthropic’s Rattle repository. <a href="https://github.com/davidtai/MoteR">MoteR</a> is a Rattle port of a CUDA inference engine for Qwen4-35B-A3B. Its README says MIT. The repository metadata does not declare a standard SPDX license. MoteR imports libc and the CUDA driver, and rattle-wasm compiles foreign functions to traps. It also needs an NVIDIA GPU. WasmBridge cannot call it. This page does not report a language-model speed result. The matrix-vector kernel is labeled as a numerical kernel only.</p>
+      <p><strong>Other heavy data.</strong> Anthropic’s <a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer">ray tracer</a> is a multi-crate renderer that uses <code>f64</code>, SIMD, and threads. The current bridge compiles one source file and does not call a threaded module. It was not run through WasmBridge. The README’s comparison with Embree is an outside result.</p>
+    </div>
+
+    <h2>Finance pricing kernels that did compile</h2>
+    <div class="card">
+      <p><a href="https://github.com/dalangdalang934/rattle-finance">rattle-finance</a> is MIT-licensed. Its library is several files plus a command-line program. The unmodified <code>src/pricing.rt</code> file did compile. <code>spread(100n, 105n)</code> returned <code>5n</code>, <code>midpoint(100n, 105n)</code> returned <code>102n</code>, and <code>fee(100000000n, 10n)</code> returned <code>100000n</code>. Those three calls use <code>u64</code>, which this branch ran. The rest of the finance crate was not compiled as one WasmBridge source file. The copied file keeps its MIT notice in <code>examples/finance-pricing</code>.</p>
+    </div>
+
+    <h2>Measured comparison</h2>
+    <p>Measured on 20 December 2026 on Linux 6.12.120+, x64, Intel Xeon Processor, 4 cores, Node v22.24.0. Each time is the median of 21 calls after 8 warmup calls, using <code>performance.now()</code>. WasmBridge means <code>loadBridge</code>, the generated bind wrapper, and the typed export. Direct means instantiate, host bind, manual slice marshal, and the raw export, with no generated glue. JavaScript means the same algorithm written in JavaScript. Input sizes are in the table. The three paths returned the same value for each workload.</p>
+    <table>
+      <thead>
+        <tr><th>Workload</th><th>Input</th><th>WasmBridge</th><th>JavaScript</th><th>Direct export</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Adler-32</td><td>1,048,576 bytes</td><td>223.007 ms</td><td>3.846 ms</td><td>4.624 ms</td></tr>
+        <tr><td>Book walk</td><td>4,096 levels</td><td>1.816 ms</td><td>0.112 ms</td><td>0.199 ms</td></tr>
+        <tr><td>Voxel march</td><td>16,384 rays on 128×128 heights</td><td>3.398 ms</td><td>0.493 ms</td><td>0.637 ms</td></tr>
+        <tr><td>Matrix-vector checksum</td><td>128×128</td><td>2.993 ms</td><td>0.021 ms</td><td>0.221 ms</td></tr>
+      </tbody>
+    </table>
+    <p>On these inputs the WasmBridge call was slower than the JavaScript version and slower than the direct export. The direct WebAssembly call stayed close to JavaScript for Adler-32, so the extra WasmBridge time is the bridge marshal, which copies each slice element into module memory on every call. These measurements do not show a speed benefit from the bridge. The measured benefit is the typed call: 5 lines for the Adler-32 caller, against 13 lines for the hand-written export path.</p>
+    <p>The finance and quantity kernels were run for correctness and were not timed. A timing for Lanternwold, zlib, the ray tracer, or MoteR through WasmBridge was not measured, because those programs did not run through the current bridge.</p>
+    <p>Machine-readable numbers are in <a href="workloads-measurements.json">workloads-measurements.json</a>.</p>
+    <h2>Recorded limitations</h2>
+    <ul>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/7">Issue 7</a>: Lanternwold does not run through the current bridge.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/8">Issue 8</a>: the rattle-orderbook simulator does not run through the current bridge.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/9">Issue 9</a>: the rattle-finance library as a whole does not run through the current bridge.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/10">Issue 10</a>: Anthropic zlib does not run through the current bridge.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/11">Issue 11</a>: the Anthropic ray tracer does not run through the current bridge.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/12">Issue 12</a>: no Rattle language-model engine runs through the current bridge.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/13">Issue 13</a>: the source parser misses functions with named ensures clauses.</li>
+      <li><a href="https://github.com/tuskerenterpriseslimited/wasmbridge/issues/14">Issue 14</a>: u128 arguments and returns are not marshaled.</li>
+    </ul>
+  </main>
+  <footer>WasmBridge 0.1.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

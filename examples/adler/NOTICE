@@ -1,0 +1,3 @@
+Original WasmBridge example. Apache-2.0, same as the repository.
+Adler-32 is the checksum defined by zlib. This file is not copied from
+Anthropic's zlib example.

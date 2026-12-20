@@ -1,0 +1,26 @@
+#![dialect(Rust)]
+
+// Original WasmBridge example. Each ray walks down a height field until
+// it hits a solid cell. This is a frame-like kernel, not Lanternwold.
+
+pub fn march_hits(heights: &[i32], width: i32, depth: i32, rays: i32) -> i32
+    requires { width > 0 && depth > 0 && rays > 0 }
+{
+    let mut hits = 0;
+    let mut ray = 0;
+    while ray < rays {
+        let x = ray % width;
+        let z = (ray / width) % depth;
+        let height = heights[(z * width + x) as usize];
+        let mut y = 64;
+        while y > 0 {
+            if y <= height {
+                hits += 1;
+                break;
+            }
+            y -= 1;
+        }
+        ray += 1;
+    }
+    hits
+}

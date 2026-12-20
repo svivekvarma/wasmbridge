@@ -45,7 +45,10 @@ Calling a committed module:
 ```sh
 npm test
 node examples/run-node.mjs
+node examples/run-workloads.mjs
 ```
+
+The workload examples, the candidate programs that the current bridge cannot call, and the measured comparison are on the [Workloads](https://wasmbridge.com/workloads) page. Those measurements do not show that WasmBridge makes the compiled computation faster.
 
 Compiling from source needs x86-64 Linux with AVX2, [rattleup](https://github.com/mikamika06/rattleup) for Rattle commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`, and [rattle-wasm v0.1.0](https://github.com/mikamika06/rattle-wasm/releases/tag/v0.1.0):
 
