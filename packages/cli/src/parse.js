@@ -21,7 +21,7 @@ export function parseRattle(source) {
       variants: splitFields(match[2]).map((variant) => parseVariant(variant)),
     };
   }
-  const fnPattern = /(?:pub\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:->\s*([^{\n]+?))?\s*(requires\s*\{[\s\S]*?\})?\s*(ensures\s*\{[\s\S]*?\})?\s*\{/g;
+  const fnPattern = /(?:pub\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*(?:->\s*([^{\n]+?))?\s*((?:requires(?:\s+[A-Za-z_][A-Za-z0-9_]*)?\s*\{[\s\S]*?\}\s*)*)\s*((?:ensures(?:\s+[A-Za-z_][A-Za-z0-9_]*)?\s*\{[\s\S]*?\}\s*)*)\s*\{/g;
   for (const match of text.matchAll(fnPattern)) {
     functions.push({
       name: match[1],
@@ -64,9 +64,14 @@ function parseParams(text) {
 
 function clauses(block) {
   if (!block) return [];
-  const inner = block.slice(block.indexOf("{") + 1, block.lastIndexOf("}")).trim();
-  if (!inner) return [];
-  return inner.split(/\n|;/).map((line) => line.trim()).filter(Boolean);
+  const found = [];
+  const pattern = /(?:requires|ensures)(?:\s+[A-Za-z_][A-Za-z0-9_]*)?\s*\{([\s\S]*?)\}/g;
+  for (const match of block.matchAll(pattern)) {
+    const inner = match[1].trim();
+    if (!inner) continue;
+    found.push(...inner.split(/\n|;/).map((line) => line.trim()).filter(Boolean));
+  }
+  return found;
 }
 
 function splitFields(text) {

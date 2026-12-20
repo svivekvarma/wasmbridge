@@ -18,6 +18,11 @@ A review must confirm all of the following:
 7. Documentation and the status page (`docs/status.json` and `docs/status.html`) match what the branch actually does.
 8. Compatibility with the pinned Rattle commit and rattle-wasm release is preserved or explicitly revised.
 9. Security and licensing are sound. Do not add secrets, untrusted install scripts, or code whose license is incompatible with Apache-2.0. Vendored rattle-wasm host files keep their notice.
+10. `CHANGELOG.md` is updated. Every merged change and every published release lists the features added and the issues fixed, with issue links.
+
+## Changelog
+
+Every merged change updates `CHANGELOG.md`. Every published release updates `CHANGELOG.md` before the release is published. The entry names features added and issues fixed. A fix links the GitHub issue. A pull request that skips the changelog is not ready to merge.
 
 ## Review comments
 

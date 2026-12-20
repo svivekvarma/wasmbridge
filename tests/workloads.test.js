@@ -29,6 +29,7 @@ test("real-world workload fixtures return the documented values", async () => {
   assert.equal(book.walk_buy([100n, 101n], [2n, 2n], 3n), 100n);
   assert.equal(book.filled_buy([100n, 101n], [2n, 2n], 3n), 3n);
   assert.equal(adler.adler32(Array.from(Buffer.from("Wikipedia"))), 0x11e60398);
+  assert.equal(adler.adler32(Uint8Array.from(Buffer.from("Wikipedia"))), 0x11e60398);
   assert.equal(voxel.march_hits([10, 20, 30, 40], 2, 2, 4), 4);
   assert.equal(matvec.matvec_checksum([1, 2, 3, 4], [5, 6], 2, 2), 56);
   assert.equal(finance.spread(100n, 105n), 5n);

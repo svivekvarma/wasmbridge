@@ -1,0 +1,10 @@
+WasmBridge Cloudflare Pages snapshot
+Copyright 2026 WasmBridge contributors
+
+The files under files/runtime/host/ are the JavaScript host from
+rattle-wasm v0.1.0 (https://github.com/mikamika06/rattle-wasm),
+copied from the live Cloudflare Pages deployment recorded here.
+They are the same vendored host files kept in packages/runtime/src/host/.
+rattle-wasm is Apache-2.0 and unofficial.
+
+See NOTICE.rattle-wasm in this directory and NOTICE in the repository root.
