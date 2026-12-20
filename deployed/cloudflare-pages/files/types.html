@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Binding scenarios</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p>rattle-wasm keeps Rattle's x86-64 layouts. Pointers and <code>usize</code> are 64-bit. WasmBridge looks at the compiled signature and chooses a calling convention.</p>
+    <table>
+      <thead><tr><th>Rattle type</th><th>JavaScript</th><th>How it is passed</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>i32</code>, <code>u8</code>, <code>bool</code></td><td><code>number</code> or <code>boolean</code></td><td>One wasm <code>i32</code></td><td class="good">Called in the examples</td></tr>
+        <tr><td><code>usize</code></td><td><code>bigint</code></td><td>One wasm <code>i64</code></td><td class="good">Returned by <code>length</code></td></tr>
+        <tr><td><code>&amp;str</code></td><td><code>string</code></td><td>Pointer and length, both <code>i64</code></td><td class="good">Called in the text example</td></tr>
+        <tr><td><code>&amp;[i32]</code>, <code>&amp;[u8]</code></td><td><code>number[]</code> or <code>Uint8Array</code></td><td>Pointer and length</td><td class="good">Called in the sum and bytes examples</td></tr>
+        <tr><td>Struct fields</td><td>Object</td><td>Leaves or a pointer. Field offsets come from a compiler probe of <code>size_of</code>, <code>align_of</code>, and field addresses</td><td class="good">Called in the point and mixed examples</td></tr>
+        <tr><td>Enum with <code>Empty</code> and <code>Number(i32)</code></td><td><code>{ tag, value }</code></td><td>Pointer to memory. The probe measured tag size 4 and payload offset 4</td><td class="good">Called in the choice example</td></tr>
+        <tr><td><code>String</code></td><td><code>string</code></td><td>Returned as three <code>i64</code> leaves: buffer, capacity, length. The probe measured size 24</td><td class="good">Returned by <code>greet</code></td></tr>
+        <tr><td><code>Vec&lt;i32&gt;</code></td><td><code>number[]</code></td><td>Same 24-byte owned layout as <code>String</code></td><td class="good">Returned by <code>numbers</code></td></tr>
+        <tr><td>generics, traits</td><td>—</td><td>—</td><td class="bad">Not supported</td></tr>
+      </tbody>
+    </table>
+    <h2>Contracts</h2>
+    <p><code>requires</code> text is copied from the source. The runtime evaluates arithmetic, comparisons, <code>&amp;&amp;</code>, <code>||</code>, parentheses, and field access such as <code>p.x</code> or <code>text.len</code>. A clause outside that subset is recorded and skipped. <code>ensures</code> is recorded and not checked. This is not AnTT proof checking.</p>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

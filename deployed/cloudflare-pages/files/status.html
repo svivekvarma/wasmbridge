@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Status</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <p id="summary"></p>
+    <h2 class="good">Working</h2>
+    <ul id="working"></ul>
+    <h2 class="warn">Partial</h2>
+    <ul id="partial"></ul>
+    <h2 class="bad">Not supported</h2>
+    <ul id="unsupported"></ul>
+    <h2>Upstream</h2>
+    <pre id="upstream"></pre>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+  <script type="module">
+    const status = await (await fetch("./status.json")).json();
+    document.querySelector("#summary").textContent = status.summary;
+    for (const key of ["working", "partial", "unsupported"]) {
+      document.querySelector(`#${key}`).replaceChildren(...status[key].map((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        return li;
+      }));
+    }
+    document.querySelector("#upstream").textContent = JSON.stringify(status.upstream, null, 2);
+  </script>
+</body>
+</html>

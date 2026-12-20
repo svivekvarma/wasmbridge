@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Compatibility</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <table>
+      <thead><tr><th>Component</th><th>Pin</th><th>Support</th></tr></thead>
+      <tbody>
+        <tr><td>anthropics/rattle</td><td><code>3237c1496bb7566637d2bacf51c67d8c984d4e56</code></td><td>Supported through the rattleup compiler build</td></tr>
+        <tr><td>rattle-wasm</td><td>v0.1.0, commit <code>f96a367</code></td><td>Supported. Unofficial and unverified. main has moved past this release.</td></tr>
+        <tr><td>OpenRattle</td><td>No release. Head checked at <code>c8517a9</code></td><td>Not supported</td></tr>
+      </tbody>
+    </table>
+    <p>A scheduled workflow asks GitHub for newer commits and records them. It does not change the pin.</p>
+    <p>Deprecation: a minor release supports one Rattle commit and one rattle-wasm release. The previous pin stays in the matrix for one further minor release.</p>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+</body>
+</html>

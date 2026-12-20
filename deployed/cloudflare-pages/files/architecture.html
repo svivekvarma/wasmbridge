@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture · WasmBridge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header>
+    <h1>Architecture</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <pre class="mermaid">
+flowchart TB
+  toml[wasmbridge.toml] --> cli[packages/cli]
+  source[Rattle source] --> cli
+  cli --> mir[rattle mir]
+  mir --> backend[rattle-wasm]
+  backend --> rewrite[Add named exports from the name section]
+  rewrite --> json[Interface JSON]
+  json --> codegen[packages/codegen]
+  json --> runtime[packages/runtime]
+  rewrite --> runtime
+    </pre>
+    <p>The original plan was a WasmBridge compiler from MIR to WebAssembly. Investigation showed that rattle-wasm already lowers the MIR that <code>main</code> reaches, and that its modules keep function names in the name section. A scalar function such as <code>add</code> compiled to the wasm signature <code>(i32, i32) -&gt; i32</code> and returned <code>5</code> when called from Node after an export was added. WasmBridge therefore reuses that backend and adds the missing named exports, interface, glue, and runtime.</p>
+    <p>The generated <code>main</code> takes each exported function's address so rattle-wasm keeps the function in the module. The JavaScript runtime supplies the imports rattle-wasm expects, using the host from the rattle-wasm v0.1.0 release.</p>
+  </main>
+  <footer>WasmBridge 0.2.0</footer>
+  <script src="nav.js"></script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+{
+  "capturedAt": "2026-12-20",
+  "sources": [
+    "https://wasmbridge.com",
+    "https://wasmbridge.pages.dev",
+    "https://www.wasmbridge.com"
+  ],
+  "pagesProject": "wasmbridge",
+  "pagesSubdomain": "wasmbridge.pages.dev",
+  "productionDeploymentId": "a149bf9b-0925-49e1-a5fc-32f61046029f",
+  "notes": [
+    "Cloudflare Pages returns the home page HTML with status 200 for missing paths.",
+    "A downloaded body was kept only when the content type and bytes were a real asset, not the home-page fallback.",
+    "https://wasmbridge.com/fixtures/owned/owned.wasm returned home-page HTML.",
+    "https://wasmbridge.com/runtime/requires.js returned home-page HTML.",
+    "This directory is a record of the live deployment. The docs build does not publish these files."
+  ],
+  "fileCount": 63,
+  "files": [
+    {
+      "path": "CNAME",
+      "bytes": 15,
+      "sha256": "af97fb26b4e1720d22949dcb539582d06cb84b4d6c61622f1b95707cd97d7bdc"
+    },
+    {
+      "path": "architecture.html",
+      "bytes": 1795,
+      "sha256": "e539d690f68d28469aef8bb079fb075e12ae55891012c5bd95fb299f5c5c8381"
+    },
+    {
+      "path": "compatibility.html",
+      "bytes": 1290,
+      "sha256": "5f02b0e168ef6c1c9c3e173f424a7de477cc795fca68e6f7b5533994b6ae017d"
+    },
+    {
+      "path": "examples.html",
+      "bytes": 2717,
+      "sha256": "4bf388c716d7d96b9ee7aeb6dba02502af05d7a82fabb25862c289a0f90d3333"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 223,
+      "sha256": "002fd1ff4217a88a45ddfe3ec172d2fb1820b30404557f37bb2c50a871692027"
+    },
+    {
+      "path": "fixtures/add/add.d.ts",
+      "bytes": 239,
+      "sha256": "e45ab8a2d7bf4282ce09672a6648f0aa236d9119436930f905cd1e61a1c85557"
+    },
+    {
+      "path": "fixtures/add/add.interface.json",
+      "bytes": 1620,
+      "sha256": "de832f42b75495b25cefb9e933e8248c9c5723ff41cc5844389be02290e0a3eb"
+    },
+    {
+      "path": "fixtures/add/add.js",
+      "bytes": 211,
+      "sha256": "7e0bcb5e349db910a40b0921235f2a3433d15229733bbd953f5ecddf92ae45b6"
+    },
+    {
+      "path": "fixtures/add/add.wasm",
+      "bytes": 11862,
+      "sha256": "5a78d851c25e3e6d2618f0bd6d165ff78f0663742142525c9b15f8f79831bb6d"
+    },
+    {
+      "path": "fixtures/bytes/bytes.d.ts",
+      "bytes": 176,
+      "sha256": "fb61a3f3255fcf9c3337879a839278719dc6e9df023cd67224816a8ebc0dbb77"
+    },
+    {
+      "path": "fixtures/bytes/bytes.interface.json",
+      "bytes": 871,
+      "sha256": "8d4ad4e5678b5db57b5415580e7b56fbaf6bf1fb3118b6bd2fda1349d9d11f96"
+    },
+    {
+      "path": "fixtures/bytes/bytes.js",
+      "bytes": 156,
+      "sha256": "b86250a2917a783b5bd285b716c65f52548a395af5f41190e45781a294e095f1"
+    },
+    {
+      "path": "fixtures/bytes/bytes.wasm",
+      "bytes": 12445,
+      "sha256": "44757cef24089b1bc67394097ca64c84bf6912dd9b9c7b252f3892425e6bac55"
+    },
+    {
+      "path": "fixtures/choice/choice.d.ts",
+      "bytes": 297,
+      "sha256": "d485cf25f866d77c3e75283c46daed40fbb6378019bfdd3e33b54363f2e80146"
+    },
+    {
+      "path": "fixtures/choice/choice.interface.json",
+      "bytes": 2846,
+      "sha256": "af623291df67e7e4d6c0f7bf71492a52df6a9c4a72dac20d3865821ad864b84a"
+    },
+    {
+      "path": "fixtures/choice/choice.js",
+      "bytes": 210,
+      "sha256": "0a4205ebf4289caf64d1a5f2a626c96931802332ed9484d4f26f5428cc66646e"
+    },
+    {
+      "path": "fixtures/choice/choice.wasm",
+      "bytes": 6815,
+      "sha256": "29675bf6a1510817ae3d01dcb90585ddf83c4f62e5ad24ca3aa2846bc85d4162"
+    },
+    {
+      "path": "fixtures/greet/greet.d.ts",
+      "bytes": 205,
+      "sha256": "b239770f9a0546ecf81a1bb1e69ed5a403ff2726d547c19c0de33c07fd1d7b1f"
+    },
+    {
+      "path": "fixtures/greet/greet.interface.json",
+      "bytes": 1690,
+      "sha256": "cde6ffc2f21af9f37dececd63aaaf9dcad4e7552134a1daa016e2824466574ff"
+    },
+    {
+      "path": "fixtures/greet/greet.js",
+      "bytes": 209,
+      "sha256": "2876fc081d5df4db729509bf185c00b0d5c1d3b62dbf25123cddae5f2013cba7"
+    },
+    {
+      "path": "fixtures/greet/greet.wasm",
+      "bytes": 55656,
+      "sha256": "fe2e1d93bf42a894fd7af01bcbb58df0912a47836f8749d28eb18ca8f0cd02ee"
+    },
+    {
+      "path": "fixtures/mixed/mixed.d.ts",
+      "bytes": 237,
+      "sha256": "96f6b64831de115ec218fd344ebf08ee7254f0bb357f6d1a5beadce52c3bada1"
+    },
+    {
+      "path": "fixtures/mixed/mixed.interface.json",
+      "bytes": 2405,
+      "sha256": "afbb8267493b6453e1db0152247200db46a1d8cb313a3713639b7d002c421dac"
+    },
+    {
+      "path": "fixtures/mixed/mixed.js",
+      "bytes": 154,
+      "sha256": "3eeb5e301aad2af31baf14ea2fbf54ab7c8952d75795cbad8d49837deacc8516"
+    },
+    {
+      "path": "fixtures/mixed/mixed.wasm",
+      "bytes": 11824,
+      "sha256": "bf93da966a4b6bc43ca79f010b81ff4c17ba14cd8644990fc5cd4d11a60bf656"
+    },
+    {
+      "path": "fixtures/point/point.d.ts",
+      "bytes": 276,
+      "sha256": "6849b6b3ad9d2798b2e46f4942406162e704abc860ea90f4a7f78c2ede5e3bf0"
+    },
+    {
+      "path": "fixtures/point/point.interface.json",
+      "bytes": 2848,
+      "sha256": "57317b4550f2e3bc1f16c66478320a2bf7a898d9eb5413c7cd52e060a4d41c2b"
+    },
+    {
+      "path": "fixtures/point/point.js",
+      "bytes": 221,
+      "sha256": "c2dcf03095b6631bb90380880bc8dc26b4252875b98acc7f1b5cf9f0bffe7647"
+    },
+    {
+      "path": "fixtures/point/point.wasm",
+      "bytes": 12698,
+      "sha256": "b97f4cb1000fd2ae639bfccb97cc955faa5cbc1849c4e8540ca51ec2078663f1"
+    },
+    {
+      "path": "fixtures/sum/sum.d.ts",
+      "bytes": 163,
+      "sha256": "55eeeb2f0ade22c6a7f90a3a42b6435b60499ee34c2ac2cd27bf4504d1c74cd2"
+    },
+    {
+      "path": "fixtures/sum/sum.interface.json",
+      "bytes": 863,
+      "sha256": "a75847a4f9b3451a7638c66d302f6c9f827d8895882145924a77a17814222d9f"
+    },
+    {
+      "path": "fixtures/sum/sum.js",
+      "bytes": 144,
+      "sha256": "7e8116eb79f9323cd33b802701e2005a0d0a095a3908080a9e0579eb188cbfca"
+    },
+    {
+      "path": "fixtures/sum/sum.wasm",
+      "bytes": 12491,
+      "sha256": "300993650ba69635133666f1359d55e96a9aeff0ac6f3cf58073f94eb2d35abc"
+    },
+    {
+      "path": "fixtures/text/text.d.ts",
+      "bytes": 202,
+      "sha256": "e303106277640a8413fc8ea7db53f8e399d634aac7085010164ca8ad0fa0e7d8"
+    },
+    {
+      "path": "fixtures/text/text.interface.json",
+      "bytes": 1357,
+      "sha256": "8ae397e04436c80926b6d4bda40207e63b69fa5cc181b2f19791bfc8ec70ece8"
+    },
+    {
+      "path": "fixtures/text/text.js",
+      "bytes": 216,
+      "sha256": "131ff151f460856b432ef90279b6ce0681296064c7f3a348be14578231959ece"
+    },
+    {
+      "path": "fixtures/text/text.wasm",
+      "bytes": 11528,
+      "sha256": "7414e20b181df04feb3a1349262d7371c5d2ca82e8b05a29f9e1083c8a317618"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1737,
+      "sha256": "cb5ae57f3a1fbdb9581896026ba963287d2a0dcdcbf3d582b230112b43e8921f"
+    },
+    {
+      "path": "nav.js",
+      "bytes": 561,
+      "sha256": "3ba98ed0122c56e7d80e1207234a6c63c76e2b75fb3f44b2a5ccf41e5ea5dffd"
+    },
+    {
+      "path": "playground.html",
+      "bytes": 1433,
+      "sha256": "db9be7f91c7d73b7a519d52bbc1ff5bb679eb5dfb2bee44d8de818b3b1e82fc0"
+    },
+    {
+      "path": "playground.js",
+      "bytes": 1986,
+      "sha256": "acfe799c6b536f29b21fc69f2ad145f87b5e4fb20603e8be30b8ac87f032042e"
+    },
+    {
+      "path": "roadmap.html",
+      "bytes": 2081,
+      "sha256": "640ccbcc72e4a4862fce14b7afbdeb997928b1474fd5677b4251d25e4ff9d644"
+    },
+    {
+      "path": "runtime/host/browser.mjs",
+      "bytes": 4410,
+      "sha256": "500f2dc9f717eae9351d0af4378ebb849ace3a9bd06e3383a32413ad457a094b"
+    },
+    {
+      "path": "runtime/host/files.mjs",
+      "bytes": 15481,
+      "sha256": "fe3100243a2f2bc6517cb230bae1176c836932f2d629cc4d7c5bd4fea995a595"
+    },
+    {
+      "path": "runtime/host/frames.mjs",
+      "bytes": 1662,
+      "sha256": "80570a3b144d25bd06efef01c9ee38bb6971ef804b425e78953440109222f4ae"
+    },
+    {
+      "path": "runtime/host/host.mjs",
+      "bytes": 15091,
+      "sha256": "f604b552a8e8852b7a6a9955d5499b1bf5bc26fa128a7fa4435ca3abd8bee604"
+    },
+    {
+      "path": "runtime/host/node-io.mjs",
+      "bytes": 2324,
+      "sha256": "0fee12c50d36ffdd517866b578fd5254465494400401cee65d2709199c45ec65"
+    },
+    {
+      "path": "runtime/host/node-thread.mjs",
+      "bytes": 1193,
+      "sha256": "1ca569240e591f2ae173ca75a7cab7e7127d80f25e13b86aa5b12cff81e88549"
+    },
+    {
+      "path": "runtime/host/node.mjs",
+      "bytes": 2970,
+      "sha256": "5ee87db48ca154edcd80deb07c1614338ce1718d66c53b2facec873fe5ad6132"
+    },
+    {
+      "path": "runtime/host/serve.mjs",
+      "bytes": 1681,
+      "sha256": "2658f0ff2900c342c3e66c2c928fb23b46b86f4c5d68f0c4b5d0d031a105ec05"
+    },
+    {
+      "path": "runtime/host/streams.mjs",
+      "bytes": 8300,
+      "sha256": "317ab527c2ffaeb2659d60d6b63d94c4644625dc77fc265400de6728f4470a63"
+    },
+    {
+      "path": "runtime/host/terminal.mjs",
+      "bytes": 11243,
+      "sha256": "b26ff5273fd439ed9bb407f7c5934d59ed90d6291f2ba6c0785a241172eade26"
+    },
+    {
+      "path": "runtime/host/threads.mjs",
+      "bytes": 7741,
+      "sha256": "332743c129537ba1dcdf3a9d49b63d29620935ad362da2c183ff8ee0e8948179"
+    },
+    {
+      "path": "runtime/host/worker.mjs",
+      "bytes": 3996,
+      "sha256": "49fe5a32b6fdfe882e73b056419bbece177f1b9d821456ecab748e2bc00ee179"
+    },
+    {
+      "path": "runtime/index.js",
+      "bytes": 2992,
+      "sha256": "1cc51e18526ed543d754965621e399884d772d40c8fb78165b8b2c5520cbb8e8"
+    },
+    {
+      "path": "runtime/layout.js",
+      "bytes": 4631,
+      "sha256": "73f2be74d774d012775e477f6589feb5f7b046e978f76e2c374984cd8b49c545"
+    },
+    {
+      "path": "runtime/marshal.js",
+      "bytes": 14601,
+      "sha256": "e83543cc0e6fe1a011a9f89a97591a1bd9ba4b8f51eb1ab96d9973ca6ddf79a6"
+    },
+    {
+      "path": "runtime/wasm.js",
+      "bytes": 7562,
+      "sha256": "a46f5a33ad53b37a90fd8a14bc3827d8646cdce129ce1b983e2afb3446c748b8"
+    },
+    {
+      "path": "start.html",
+      "bytes": 1656,
+      "sha256": "b6d43a9543661f1c4cf99401ceaf6d9b3624ac89a399e0f843af06412ae61efa"
+    },
+    {
+      "path": "status.html",
+      "bytes": 1236,
+      "sha256": "7420c1b47e4a4d24271ee45ce0610ec26ef7f41c7a7ad941ca58edc70e44ae13"
+    },
+    {
+      "path": "status.json",
+      "bytes": 3835,
+      "sha256": "8478ed0c1fa63b7b620e7ed02ff7d50afe40515dc3fef3465e931c8a44106c35"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 1711,
+      "sha256": "f4372d2d29c38a6fb85aa48805f8aa07d9d3baff054c17dc1c598477e7a15321"
+    },
+    {
+      "path": "types.html",
+      "bytes": 2965,
+      "sha256": "0f975802a440f78f1a011ea1eb92f4990a32499597426f959771d115bed8c6f4"
+    }
+  ]
+}

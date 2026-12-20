@@ -62,6 +62,8 @@ Published npm packages at 0.1.0 are `wasm-bridge-js`, `rattle-wasmbridge`, `@was
 - [Roadmap](ROADMAP.md)
 - [Architecture notes](backend/README.md)
 - Docs sources are in `docs/`. `npm run build:docs` writes `site/`.
+- A merge to `main` deploys `site/` to the existing Cloudflare Pages project `wasmbridge`, which serves https://wasmbridge.com. The deploy uses the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Pull requests do not deploy.
+- `deployed/cloudflare-pages/` records the site that was live on Cloudflare Pages before this repository took over the deploy.
 
 ## Upstream pins
 

@@ -1,0 +1,157 @@
+{
+  "wasmbridge": "0.2.0",
+  "moduleName": "Choice",
+  "crate": "choice",
+  "source": "src/lib.rt",
+  "upstream": {
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "rattleWasm": "v0.1.0"
+  },
+  "types": {
+    "Choice": {
+      "kind": "enum",
+      "name": "Choice",
+      "variants": [
+        {
+          "name": "Empty",
+          "fields": []
+        },
+        {
+          "name": "Number",
+          "fields": [
+            {
+              "name": "0",
+              "type": "i32"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "Choice": {
+      "kind": "enum",
+      "name": "Choice",
+      "size": 8,
+      "align": 4,
+      "tag": {
+        "offset": 0,
+        "size": 4
+      },
+      "payloadOffset": 4,
+      "variants": [
+        {
+          "name": "Empty",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "name": "Number",
+          "index": 1,
+          "fields": [
+            {
+              "name": "0",
+              "offset": 0,
+              "layout": {
+                "kind": "scalar",
+                "name": "i32",
+                "size": 4,
+                "align": 4,
+                "wasm": "i32",
+                "js": "number"
+              }
+            }
+          ]
+        }
+      ],
+      "source": "compiler probe"
+    },
+    "String": {
+      "kind": "owned",
+      "name": "String",
+      "size": 24,
+      "align": 8,
+      "source": "compiler probe"
+    },
+    "Vec<i32>": {
+      "kind": "owned",
+      "name": "Vec<i32>",
+      "size": 24,
+      "align": 8,
+      "source": "compiler probe"
+    }
+  },
+  "functions": [
+    {
+      "name": "value_or",
+      "params": [
+        {
+          "name": "choice",
+          "type": "Choice"
+        },
+        {
+          "name": "fallback",
+          "type": "i32"
+        }
+      ],
+      "result": "i32",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 17,
+        "params": [
+          127,
+          127
+        ],
+        "results": [
+          127
+        ]
+      },
+      "abi": {
+        "returnVia": "scalar",
+        "params": [
+          {
+            "pass": "pointer"
+          },
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pick",
+      "params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "result": "Choice",
+      "requires": [],
+      "ensures": [],
+      "wasm": {
+        "index": 18,
+        "params": [
+          127,
+          127
+        ],
+        "results": []
+      },
+      "abi": {
+        "returnVia": "pointer",
+        "params": [
+          {
+            "pass": "scalar"
+          }
+        ]
+      }
+    }
+  ],
+  "helpers": {
+    "memory": "memory",
+    "mapPages": "rattle_map",
+    "alloc": "runtime",
+    "free": "runtime"
+  }
+}
