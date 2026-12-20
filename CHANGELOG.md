@@ -33,6 +33,7 @@ Every merged change and every published release updates this file. Each entry li
 - Remove the copied third-party finance and quantity examples, their generated fixtures, and the public links that recommended those repositories. The original book walk, Adler-32, voxel march, and matrix-vector examples remain. Pull request #33: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/33
 - Add a stress test of the original WasmBridge examples. It increases input size, repeats each call, checks that results stay correct, and records WasmBridge, JavaScript, and direct WebAssembly times. No measured stress case was faster than JavaScript.
 - Remove recommendations and links to other people's example repositories from the Workloads page. The page keeps the original book walk, Adler-32, voxel march, and matrix-vector examples, and names Anthropic Rattle and rattle-wasm only as the toolchain.
+- Keep the custom 404 page assets and links at the site root, search closed upstream issues before filing another, and fail the upstream check if a labeled tracking issue cannot be created.
 
 ### Issues fixed
 

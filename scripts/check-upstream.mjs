@@ -103,13 +103,13 @@ function ensureLabel() {
 
 function openIssue(source, previous, current, pin) {
   const title = `[upstream] ${source.name} main moved from ${previous.slice(0, 12)} to ${current.slice(0, 12)}`;
-  const existing = spawnSync("gh", ["issue", "list", "--state", "open", "--search", `${title} in:title`, "--json", "number,title"], {
+  const existing = spawnSync("gh", ["issue", "list", "--state", "all", "--search", `${title} in:title`, "--json", "number,title,state"], {
     encoding: "utf8",
   });
   if (existing.status === 0) {
     const items = JSON.parse(existing.stdout || "[]");
     if (items.some((item) => item.title === title)) {
-      process.stdout.write(`Issue already open for ${source.name} ${current}\n`);
+      process.stdout.write(`Issue already recorded for ${source.name} ${current}\n`);
       return;
     }
   }
@@ -137,12 +137,7 @@ function openIssue(source, previous, current, pin) {
     encoding: "utf8",
   });
   if (created.status !== 0) {
-    const fallback = spawnSync("gh", ["issue", "create", "--title", title, "--body", body], { encoding: "utf8" });
-    if (fallback.status !== 0) {
-      throw new Error(`failed to open upstream issue for ${source.name}\n${created.stderr}\n${fallback.stderr}`);
-    }
-    process.stdout.write(fallback.stdout);
-    return;
+    throw new Error(`failed to open labeled upstream issue for ${source.name}\n${created.stderr}`);
   }
   process.stdout.write(created.stdout);
 }

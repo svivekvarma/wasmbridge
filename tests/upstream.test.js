@@ -44,3 +44,9 @@ test("upstream check reports a moved head without changing the pin", () => {
   const matrix = JSON.parse(fs.readFileSync(path.join(root, "compat", "matrix.json"), "utf8"));
   assert.equal(matrix.rows[0].rattle, "3237c1496bb7566637d2bacf51c67d8c984d4e56");
 });
+
+test("upstream issue filing searches closed issues and does not open an unlabeled fallback", () => {
+  const source = fs.readFileSync(path.join(root, "scripts", "check-upstream.mjs"), "utf8");
+  assert.match(source, /--state", "all"/);
+  assert.doesNotMatch(source, /issue", "create", "--title", title, "--body", body\]/);
+});

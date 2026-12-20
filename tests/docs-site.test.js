@@ -66,6 +66,7 @@ test("docs build copies main runtime and fixtures, including owned and requires.
   assert.equal(fs.existsSync(path.join(site, "fixtures", "owned", "owned.wasm")), true);
   assert.equal(fs.existsSync(path.join(site, "runtime", "requires.js")), true);
   assert.equal(fs.existsSync(path.join(site, "404.html")), true);
+  assert.match(fs.readFileSync(path.join(site, "404.html"), "utf8"), /<base href="\/">/);
   assert.equal(fs.existsSync(path.join(site, "_headers")), true);
   assert.equal(fs.existsSync(path.join(site, "workloads.html")), true);
   assert.equal(fs.existsSync(path.join(site, "fixtures", "greet", "greet.wasm")), false);
