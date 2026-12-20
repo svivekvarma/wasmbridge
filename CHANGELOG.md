@@ -26,12 +26,12 @@ Every merged change and every published release updates this file. Each entry li
 - Record the live Cloudflare Pages site and deploy `main` to the existing Pages project `wasmbridge`. Pull request #6: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/6
 - Add runnable real-world workload examples: a static book walk, Adler-32 of a byte buffer, a voxel height-field march, and an integer matrix-vector checksum. Pull request #16: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/16
 - Add a Workloads page that states what each example does, how a TypeScript or JavaScript caller uses the generated types, why the example fits the current bridge, and the measured comparison. Pull request #16.
-- Record that those measurements do not show a speed benefit from the bridge. The measured benefit is the shorter typed caller. Pull request #16.
+- Record that those measurements do not show WasmBridge faster than JavaScript. The WasmBridge Adler-32 caller is 5 lines. The hand-written export path is 13 lines. Pull request #16.
 - Copy scalar slices into module memory in bulk, including a `Uint8Array` passed to Adler-32, without changing call results. On the same machine, Adler-32 of 1 MiB went from 211.478 ms to 7.247 ms.
 - Record upstream Rattle, rattle-wasm, and OpenRattle heads and open a labeled issue when a recorded head changes. Pins stay unchanged unless compatibility tests pass.
 - Require a changelog entry for every merged change and every published release.
 - Remove the copied third-party finance and quantity examples, their generated fixtures, and the public links that recommended those repositories. The original book walk, Adler-32, voxel march, and matrix-vector examples remain. Pull request #33: https://github.com/tuskerenterpriseslimited/wasmbridge/pull/33
-- Add a stress test of the original WasmBridge examples. It increases input size, repeats each call, checks that results stay correct, and records WasmBridge, JavaScript, and direct WebAssembly times. No measured stress case was faster than JavaScript.
+- Add a stress test of the original WasmBridge examples. It increases input size, repeats each call, checks that results stay correct, and records WasmBridge, JavaScript, and direct WebAssembly times as measured. No measured stress case was faster than JavaScript.
 - Remove recommendations and links to other people's example repositories from the Workloads page. The page keeps the original book walk, Adler-32, voxel march, and matrix-vector examples, and names Anthropic Rattle and rattle-wasm only as the toolchain.
 - Keep the custom 404 page assets and links at the site root, search closed upstream issues before filing another, and fail the upstream check if a labeled tracking issue cannot be created.
 

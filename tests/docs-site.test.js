@@ -114,7 +114,9 @@ test("workloads page keeps the example justifications and the measured compariso
   assert.match(html, /adler32/);
   assert.match(html, /march_hits/);
   assert.match(html, /matvec_checksum/);
-  assert.match(html, /do not show a speed benefit from the bridge over JavaScript/);
+  assert.match(html, /No measured case was faster than JavaScript/);
+  assert.doesNotMatch(html, /speed benefit/);
+  assert.doesNotMatch(html, /measured benefit/);
   assert.match(html, /examples\/stress-workloads\.mjs/);
   assert.doesNotMatch(html, /lanternwold/i);
   assert.doesNotMatch(html, /MoteR/);
@@ -131,7 +133,7 @@ test("workloads page keeps the example justifications and the measured compariso
   assert.equal(stress.failures.length, 0);
   assert.equal(stress.anyWasmBridgeFasterThanJavascript, false);
   assert.equal(stress.cases.length, 12);
-  assert.match(html, /No stress case was faster than JavaScript/);
+  assert.match(html, /No measured stress case was faster than JavaScript/);
 });
 
 test("copied third-party finance examples and their public recommendations are gone", () => {

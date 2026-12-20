@@ -49,7 +49,7 @@ node examples/run-workloads.mjs
 node examples/stress-workloads.mjs
 ```
 
-The workload examples, the candidate programs that the current bridge cannot call, and the measured comparison are on the [Workloads](https://wasmbridge.com/workloads) page. Those measurements do not show that WasmBridge makes the compiled computation faster.
+The original workload examples and the measured comparison are on the [Workloads](https://wasmbridge.com/workloads) page. Those measurements are published as recorded. No measured case was faster than JavaScript.
 
 Compiling from source needs x86-64 Linux with AVX2, [rattleup](https://github.com/mikamika06/rattleup) for Rattle commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`, and [rattle-wasm v0.1.0](https://github.com/mikamika06/rattle-wasm/releases/tag/v0.1.0):
 

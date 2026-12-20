@@ -13,7 +13,7 @@
     <nav></nav>
   </header>
   <main>
-    <p>These examples are original WasmBridge programs. They show where a TypeScript or JavaScript program can call a Rattle function through WasmBridge. WasmBridge generates typed glue and declarations. The measurements below do not show that the bridge makes the compiled computation faster than JavaScript.</p>
+    <p>These examples are original WasmBridge programs. They show where a TypeScript or JavaScript program can call a Rattle function through WasmBridge. WasmBridge generates typed glue and declarations. The measurements below are published as recorded. No measured case was faster than JavaScript.</p>
     <p>Run the committed modules with <code>node examples/run-workloads.mjs</code>. Repeat the timed comparison with <code>node examples/bench-workloads.mjs</code>. Repeat the size and repeat stress test with <code>node examples/stress-workloads.mjs</code>.</p>
     <p>The compiler and backend used to build these modules are Anthropic Rattle and the pinned rattle-wasm release. Those names are the toolchain, not extra example workloads.</p>
 
@@ -59,40 +59,40 @@ const checksum = adler.adler32(bytes);</pre>
     </div>
 
     <h2>Measured comparison</h2>
-    <p id="measure-note">Measured on 20 December 2026. Each time is the median of 21 calls after 8 warmup calls, using <code>performance.now()</code>. WasmBridge means <code>loadBridge</code>, the generated bind wrapper, and the typed export. Direct means instantiate, host bind, manual slice marshal, and the raw export, with no generated glue. JavaScript means the same algorithm written in JavaScript. Input sizes are in the table. The three paths returned the same value for each workload.</p>
+    <p id="measure-note">Measured on 20 December 2026. Each time is the median of 21 calls after 8 warmup calls, using <code>performance.now()</code>. WasmBridge means <code>loadBridge</code>, the generated bind wrapper, and the typed export. Direct means instantiate, host bind, manual slice marshal, and the raw export, with no generated glue. JavaScript means the same algorithm written in JavaScript. Input sizes are in the table. The three paths returned the same value for each workload. The numbers below are the recorded medians.</p>
     <table>
       <thead>
         <tr><th>Workload</th><th>Input</th><th>WasmBridge</th><th>JavaScript</th><th>Direct export</th></tr>
       </thead>
       <tbody>
-        <tr><td>Adler-32</td><td>1,048,576 bytes</td><td>5.066 ms</td><td>3.845 ms</td><td>4.618 ms</td></tr>
-        <tr><td>Book walk</td><td>4,096 levels</td><td>0.253 ms</td><td>0.108 ms</td><td>0.173 ms</td></tr>
-        <tr><td>Voxel march</td><td>16,384 rays on 128×128 heights</td><td>0.606 ms</td><td>0.487 ms</td><td>0.647 ms</td></tr>
-        <tr><td>Matrix-vector checksum</td><td>128×128</td><td>0.158 ms</td><td>0.021 ms</td><td>0.212 ms</td></tr>
+        <tr><td>Adler-32</td><td>1,048,576 bytes</td><td>5.065532000000019 ms</td><td>3.845489999999984 ms</td><td>4.618095000000039 ms</td></tr>
+        <tr><td>Book walk</td><td>4,096 levels</td><td>0.25308400000005804 ms</td><td>0.10752899999999954 ms</td><td>0.17314199999998436 ms</td></tr>
+        <tr><td>Voxel march</td><td>16,384 rays on 128×128 heights</td><td>0.6061210000000301 ms</td><td>0.4869650000000547 ms</td><td>0.6468200000000479 ms</td></tr>
+        <tr><td>Matrix-vector checksum</td><td>128×128</td><td>0.1581539999999677 ms</td><td>0.021219000000087362 ms</td><td>0.2120670000000473 ms</td></tr>
       </tbody>
     </table>
-    <p>The first measurement, before bulk slice copies, was Adler-32 223.007 ms, book walk 1.816 ms, voxel march 3.398 ms, and matrix-vector 2.993 ms through WasmBridge. The bridge then copied each slice element into module memory on every call. After bulk copies, the same inputs returned the same results. On this machine WasmBridge Adler-32 is 5.066 ms, still slower than JavaScript at 3.845 ms and the direct export at 4.618 ms. These measurements do not show a speed benefit from the bridge over JavaScript. The measured benefit is the typed call: 5 lines for the Adler-32 caller, against 13 lines for the hand-written export path.</p>
+    <p>The first measurement, before bulk slice copies, was Adler-32 223.007 ms, book walk 1.816 ms, voxel march 3.398 ms, and matrix-vector 2.993 ms through WasmBridge. After bulk copies, the same inputs returned the same results. On this machine WasmBridge Adler-32 is 5.065532000000019 ms, still slower than JavaScript at 3.845489999999984 ms and the direct export at 4.618095000000039 ms. No measured case was faster than JavaScript. The WasmBridge Adler-32 caller is 5 lines. The hand-written export path is 13 lines.</p>
     <p>Machine-readable numbers are in <a href="workloads-measurements.json">workloads-measurements.json</a>.</p>
 
     <h2>Stress test</h2>
-    <p>The stress test uses only the original WasmBridge examples. It increases input size, repeats each call 25 times, and checks that WasmBridge, JavaScript, and the direct export still return the same result. Each time is the median of 11 calls after 4 warmup calls. No stress case was faster than JavaScript. Correctness held at every size and on every repeated call, including Adler-32 of 4 MiB, whose unsigned checksum is greater than 2<sup>31</sup>−1.</p>
+    <p>The stress test uses only the original WasmBridge examples. It increases input size, repeats each call 25 times, and checks that WasmBridge, JavaScript, and the direct export still return the same result. Each time is the median of 11 calls after 4 warmup calls. The numbers below are the recorded medians. No measured stress case was faster than JavaScript. Correctness held at every size and on every repeated call, including Adler-32 of 4 MiB, whose unsigned checksum is greater than 2<sup>31</sup>−1.</p>
     <table>
       <thead>
         <tr><th>Case</th><th>WasmBridge</th><th>JavaScript</th><th>Direct export</th><th>Faster than JavaScript</th></tr>
       </thead>
       <tbody>
-        <tr><td>Adler-32 of 65536 bytes</td><td>0.338 ms</td><td>0.239 ms</td><td>0.290 ms</td><td>no</td></tr>
-        <tr><td>Adler-32 of 1048576 bytes</td><td>5.226 ms</td><td>3.810 ms</td><td>4.615 ms</td><td>no</td></tr>
-        <tr><td>Adler-32 of 4194304 bytes</td><td>23.143 ms</td><td>15.272 ms</td><td>18.602 ms</td><td>no</td></tr>
-        <tr><td>Book walk over 256 levels</td><td>0.055 ms</td><td>0.008 ms</td><td>0.032 ms</td><td>no</td></tr>
-        <tr><td>Book walk over 4096 levels</td><td>0.234 ms</td><td>0.120 ms</td><td>0.181 ms</td><td>no</td></tr>
-        <tr><td>Book walk over 16384 levels</td><td>0.696 ms</td><td>0.100 ms</td><td>0.537 ms</td><td>no</td></tr>
-        <tr><td>Voxel march, 1024 rays on 32×32 heights</td><td>0.099 ms</td><td>0.033 ms</td><td>0.067 ms</td><td>no</td></tr>
-        <tr><td>Voxel march, 16384 rays on 128×128 heights</td><td>0.609 ms</td><td>0.495 ms</td><td>0.627 ms</td><td>no</td></tr>
-        <tr><td>Voxel march, 65536 rays on 256×256 heights</td><td>2.411 ms</td><td>1.995 ms</td><td>2.520 ms</td><td>no</td></tr>
-        <tr><td>Matrix-vector checksum, 32×32</td><td>0.052 ms</td><td>0.040 ms</td><td>0.041 ms</td><td>no</td></tr>
-        <tr><td>Matrix-vector checksum, 128×128</td><td>0.193 ms</td><td>0.021 ms</td><td>0.213 ms</td><td>no</td></tr>
-        <tr><td>Matrix-vector checksum, 256×256</td><td>0.735 ms</td><td>0.086 ms</td><td>0.832 ms</td><td>no</td></tr>
+        <tr><td>Adler-32 of 65536 bytes</td><td>0.3382529999999946 ms</td><td>0.238513999999995 ms</td><td>0.2897349999999932 ms</td><td>no</td></tr>
+        <tr><td>Adler-32 of 1048576 bytes</td><td>5.2255629999999655 ms</td><td>3.8100310000000377 ms</td><td>4.6150330000000395 ms</td><td>no</td></tr>
+        <tr><td>Adler-32 of 4194304 bytes</td><td>23.142841999999973 ms</td><td>15.272410000000036 ms</td><td>18.601846000000023 ms</td><td>no</td></tr>
+        <tr><td>Book walk over 256 levels</td><td>0.05474000000003798 ms</td><td>0.008289000000331725 ms</td><td>0.03232799999977942 ms</td><td>no</td></tr>
+        <tr><td>Book walk over 4096 levels</td><td>0.2341839999999138 ms</td><td>0.11961199999996097 ms</td><td>0.18129099999987375 ms</td><td>no</td></tr>
+        <tr><td>Book walk over 16384 levels</td><td>0.6964649999999892 ms</td><td>0.09974499999998443 ms</td><td>0.53746000000001 ms</td><td>no</td></tr>
+        <tr><td>Voxel march, 1024 rays on 32×32 heights</td><td>0.09925600000042323 ms</td><td>0.032524000000194064 ms</td><td>0.06682399999999689 ms</td><td>no</td></tr>
+        <tr><td>Voxel march, 16384 rays on 128×128 heights</td><td>0.6092000000003281 ms</td><td>0.495288999999957 ms</td><td>0.6271289999999681 ms</td><td>no</td></tr>
+        <tr><td>Voxel march, 65536 rays on 256×256 heights</td><td>2.4110679999998865 ms</td><td>1.9947150000002694 ms</td><td>2.5203169999999773 ms</td><td>no</td></tr>
+        <tr><td>Matrix-vector checksum, 32×32</td><td>0.05173500000000786 ms</td><td>0.03971499999988737 ms</td><td>0.041349000000082015 ms</td><td>no</td></tr>
+        <tr><td>Matrix-vector checksum, 128×128</td><td>0.1927770000002056 ms</td><td>0.02117900000030204 ms</td><td>0.21290899999985413 ms</td><td>no</td></tr>
+        <tr><td>Matrix-vector checksum, 256×256</td><td>0.7350620000001982 ms</td><td>0.08583700000008321 ms</td><td>0.8322109999999157 ms</td><td>no</td></tr>
       </tbody>
     </table>
     <p>Machine-readable stress numbers are in <a href="workloads-stress.json">workloads-stress.json</a>.</p>

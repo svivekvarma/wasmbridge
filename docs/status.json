@@ -6,7 +6,7 @@
     "Ask the pinned compiler for struct and enum size, alignment, and field offsets, and record those offsets in the interface.",
     "Call exported functions from Node: i32, bool, u8, u32, usize, i64, u64, &str, &[i32], &[u8], &[u16], &[i64], a two-field i32 struct, a reordered Mixed struct, an enum with an empty variant and a one-i32 variant, returned String, and returned Vec<i32>.",
     "Call the committed workload modules from Node: book walk, Adler-32, voxel march, and integer matrix-vector checksum.",
-    "Stress-test those original examples at increasing sizes and on repeated calls. The recorded stress measurements do not show a WasmBridge time faster than JavaScript.",
+    "Stress-test those original examples at increasing sizes and on repeated calls. The recorded stress measurements are published as recorded. No measured stress case was faster than JavaScript.",
     "Generate an interface JSON file, JavaScript glue, and TypeScript declarations.",
     "Check requires clauses at the JavaScript boundary: comparisons, arithmetic, field access, len(), and && / || combinations. Full AnTT evaluation is out of scope.",
     "Drive rattle interpret with a generated program for an exported function and compare the printed result with the bridge call.",
