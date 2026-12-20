@@ -46,6 +46,7 @@ Calling a committed module:
 npm test
 node examples/run-node.mjs
 node examples/run-workloads.mjs
+node examples/stress-workloads.mjs
 ```
 
 The workload examples, the candidate programs that the current bridge cannot call, and the measured comparison are on the [Workloads](https://wasmbridge.com/workloads) page. Those measurements do not show that WasmBridge makes the compiled computation faster.

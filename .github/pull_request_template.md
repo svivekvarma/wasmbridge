@@ -2,6 +2,11 @@
 
 Describe the change and the milestone it belongs to.
 
+## Changelog
+
+- [ ] `CHANGELOG.md` lists the features added and the issues fixed, with issue links.
+- [ ] A published release updates `CHANGELOG.md` before the release is published.
+
 ## Roadmap
 
 - [ ] This change fits `ROADMAP.md`.

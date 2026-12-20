@@ -9,8 +9,11 @@ WasmBridge is developed on GitHub at https://github.com/tuskerenterpriseslimited
 3. Keep the change inside the current roadmap milestone unless the roadmap is updated in the same pull request.
 4. Add or update unit tests.
 5. Run `npm test`.
-6. Open a pull request against `main`.
-7. Fill in the pull request template.
+6. Update `CHANGELOG.md`. List the features added and the issues fixed, with issue links.
+7. Open a pull request against `main`.
+8. Fill in the pull request template.
+
+Every merged change and every published release updates `CHANGELOG.md`.
 
 `main` is protected. Changes go through a pull request. A person merges. Automatic merging is not used.
 
